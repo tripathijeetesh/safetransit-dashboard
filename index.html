@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>SafeTransit AI — Predictive Bus Safety Platform</title>
-<meta name="description" content="SafeTransit AI — Interactive GWR + ARIMAX dashboard for bus safety analysis. Spatial analysis of operator behaviors and collision risk across DC, Maryland, and Virginia."/>
-<meta property="og:title" content="SafeTransit AI — Predictive Bus Safety Platform"/>
-<meta property="og:description" content="Interactive GWR + ARIMAX dashboard: 500+ safety incidents · 500K+ synthetic telemetry records · 13 transit zones · risk heatmaps · behavior corridors"/>
+<title>SafeTransit AI: Predictive Bus Safety Platform</title>
+<meta name="description" content="SafeTransit AI - Interactive GWR + ARIMAX dashboard for bus safety analysis. Spatial-temporal analysis of operator behaviors and bus collision risk. Based on Guo et al., TRR 2026."/>
+<meta property="og:title" content="SafeTransit AI: Predictive Bus Safety Platform"/>
+<meta property="og:description" content="Interactive GWR + ARIMAX dashboard: 500K+ synthetic bus video records · 1,609 census block groups · spatial risk heatmaps · behavior corridors · Guo et al. TRR 2026"/>
 <meta property="og:url" content="https://safetransitai.netlify.app/"/>
 <meta property="og:type" content="website"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -566,8 +566,8 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <button class="tab-btn" onclick="switchTab('spatial')">SPATIAL RISK</button>
       <button class="tab-btn" onclick="switchTab('models')">MODELS</button>
       <button class="tab-btn" onclick="switchTab('alerts')">ALERTS <span class="tab-badge" id="alert-badge">7</span></button>
-      <button class="tab-btn" onclick="switchTab('nlp')">NLP SAFETY <span class="tab-badge">18K</span></button>
-      <button class="tab-btn" onclick="switchTab('system')">SYSTEM STATUS</button>
+      <!-- HIDDEN: NLP tab button -->
+      <!-- HIDDEN: System Status tab button -->
     </nav>
     <div class="header-right">
       <div class="flex align-center gap-8"><div class="dot"></div><span class="status-text" style="color:var(--red)">DEMO · NOT LIVE</span></div>
@@ -584,10 +584,10 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 <div id="data-bar">
   <div class="data-bar-inner">
     <div class="dbi">Study Area: <b>Major Metropolitan Transit District</b></div>
-    <div class="dbi">Period: <b>Year 1 – Year 4 (Synthetic)</b></div>
+    <div class="dbi">Period: <b>Year 1 - Year 4 (Synthetic)</b></div>
     <div class="dbi">Safety Incidents: <b>500+ Historical</b></div>
     <div class="dbi">Telemetry Records: <b>500K+ Synthetic</b></div>
-    <div class="dbi">Models: <b>ARIMAX · GWR · RF · XGBoost</b></div>
+    <div class="dbi">Models: <b>ARIMAX · GWR</b></div>
     <div class="dbi hl">GWR R²: <b>0.529</b></div>
     <div class="dbi" id="wx-bar-item">Weather: <b id="wx-bar">Fetching…</b></div>
   </div>
@@ -601,7 +601,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <div class="status-banner">
     <div class="status-dot"></div>
     <span class="status-op">SIMULATION ENVIRONMENT ACTIVE</span>
-    <span class="status-desc">Major Metro District · Regional Transit Fleet · 4 analytical models (ARIMAX · GWR · RF · XGBoost) · 7-step pipeline · Weather + construction layers</span>
+    <span class="status-desc">Major Metro District · Regional Transit Fleet · 2 analytical models (ARIMAX · GWR) · Research: Guo et al., TRR 2026</span>
     <span class="status-side">Research: TRR 2026</span>
   </div>
   <div class="metrics-row">
@@ -612,13 +612,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="metric-sub">GWR vs. OLS baseline</div>
       <div class="metric-accent" style="background:linear-gradient(90deg,var(--green),transparent)"></div>
     </div>
-    <div class="metric-card" style="border-top:2px solid var(--navy-light)">
-      <div class="metric-pulse" style="background:var(--navy-light)"></div>
-      <div class="metric-label">Events per Collision</div>
-      <div class="metric-value sm">~1,000×</div>
-      <div class="metric-sub">Validates leading indicator approach</div>
-      <div class="metric-accent" style="background:linear-gradient(90deg,var(--navy-light),transparent)"></div>
-    </div>
+    <!-- REMOVED: ~1,000x events per collision card -->
     <div class="metric-card" style="border-top:2px solid var(--navy-light)">
       <div class="metric-label">GWR Mean R²</div>
       <div class="metric-value">0.529</div>
@@ -627,24 +621,12 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     </div>
     <div class="metric-card" style="border-top:2px solid var(--blue)">
       <div class="metric-label">ARIMAX Exog β</div>
-      <div class="metric-value sm">0.083**</div>
-      <div class="metric-sub">p&lt;0.01 — events → collisions</div>
+      <div class="metric-value sm">0.08**</div>
+      <div class="metric-sub">p&lt;0.01  -  events → collisions</div>
       <div class="metric-accent" style="background:linear-gradient(90deg,var(--blue),transparent)"></div>
     </div>
-    <div class="metric-card" style="border-top:2px solid var(--green)">
-      <div class="metric-pulse" style="background:var(--green)"></div>
-      <div class="metric-label">System Uptime</div>
-      <div class="metric-value">99.2%</div>
-      <div class="metric-sub">Target &gt;99% ✓</div>
-      <div class="metric-accent" style="background:linear-gradient(90deg,var(--green),transparent)"></div>
-    </div>
-    <div class="metric-card" style="border-top:2px solid var(--red)">
-      <div class="metric-pulse" style="background:var(--red)"></div>
-      <div class="metric-label">Active Alerts</div>
-      <div class="metric-value" id="m-alerts">7</div>
-      <div class="metric-sub">Zones requiring action</div>
-      <div class="metric-accent" style="background:linear-gradient(90deg,var(--red),transparent)"></div>
-    </div>
+    <!-- HIDDEN: System Uptime 99.2% card -->
+    <!-- HIDDEN: Active Alerts card -->
     <div class="metric-card" style="border-top:2px solid var(--amber)">
       <div class="metric-label">Construction Zones</div>
       <div class="metric-value sm">10</div>
@@ -674,28 +656,22 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   </div>
   <div class="panel mb-16">
     <div class="panel-hdr">
-      <div class="panel-title">30-Day Forward Forecast — Year 4+</div>
+      <div class="panel-title">30-Day Forward Forecast  -  Year 4+</div>
       <div class="flex gap-8">
         <div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div>
         <div class="panel-badge" style="background:rgba(245,158,11,.1);color:var(--amber)">90% CI</div>
       </div>
     </div>
-    <div style="font-size:10px;color:var(--text-2);margin-bottom:10px;font-family:var(--font-body)">Exogenous proxy: last 30 days of observed video event volume (2023-12-01 – 2023-12-31).</div>
+    <div style="font-size:10px;color:var(--text-2);margin-bottom:10px;font-family:var(--font-body)">Exogenous proxy: last 30 days of observed video event volume (2023-12-01 - 2023-12-31).</div>
     <div style="position:relative;height:140px"><canvas id="chart-forecast"></canvas></div>
   </div>
   <div class="insight-grid mb-16">
     <div class="insight-card">
       <div class="insight-title"><div class="insight-icon" style="background:rgba(193,39,45,.15)">📡</div>Early Warning Signal</div>
-      <div class="insight-body">Rising video events predict collision rate 1–3 days ahead (β=0.083, p&lt;0.01), enabling proactive supervisor dispatch before incidents.</div>
+      <div class="insight-body">Bus video events are a statistically significant leading indicator of the collision rate (β=0.08, p&lt;0.01), enabling proactive supervisor dispatch before incidents.</div>
     </div>
-    <div class="insight-card">
-      <div class="insight-title"><div class="insight-icon" style="background:rgba(43,91,168,.15)">🌦</div>Weather Correlation</div>
-      <div class="insight-body">Precipitation events correlate with +22% increase in collision rates. Construction zones compound risk — overlap of weather + construction = highest priority response.</div>
-    </div>
-    <div class="insight-card">
-      <div class="insight-title"><div class="insight-icon" style="background:rgba(34,197,94,.15)">📈</div>XGBoost Leads</div>
-      <div class="insight-body">XGBoost achieves 96.6% accuracy (F1=0.958) on risk classification, outperforming Random Forest (95.0%) on held-out census block group data. Intersection density is the top predictive feature (importance: 0.572).</div>
-    </div>
+    <!-- REMOVED: +22% weather claim -->
+    <!-- HIDDEN: XGBoost Leads insight card -->
   </div>
 
   <!-- DATA METHODOLOGY COLLAPSIBLE -->
@@ -706,15 +682,15 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <span class="method-chevron">▾</span>
     </summary>
     <div class="method-accordion-body">
-      <p class="method-accordion-intro">SafeTransit AI is a privacy-preserving, spatial-temporal decision-support system for transit safety risk management. The platform operationalizes peer-reviewed predictive modeling — combining ARIMAX temporal analysis and Geographically Weighted Regression (GWR) — into an agency-ready risk intelligence interface. Synthetic data is generated to preserve the statistical properties of real-world transit telematics, enabling transparent demonstration without exposure of proprietary operational data. The platform is designed for national scalability across the 1,100+ U.S. transit agencies currently operating without predictive safety tools.</p>
+      <p class="method-accordion-intro">SafeTransit AI is a privacy-preserving, spatial-temporal decision-support system for transit safety risk management. The platform operationalizes peer-reviewed predictive modeling  -  combining ARIMAX temporal analysis and Geographically Weighted Regression (GWR)  -  into an agency-ready risk intelligence interface. Synthetic data is generated to preserve the statistical properties of real-world transit telematics, enabling transparent demonstration without exposure of proprietary operational data.</p>
       <div class="method-cards">
         <div class="method-card">
           <h4>Data Sources</h4>
           <p>SafeTransit AI is built on a multi-layer data architecture combining publicly available datasets, peer-reviewed research outputs, and synthetically augmented behavioral variables.</p>
           <ul>
-            <li><strong>Transit Operations:</strong> General Transit Feed Specification (GTFS) — stop locations, route geometries, service frequency</li>
-            <li><strong>Built Environment:</strong> U.S. EPA Smart Location Database — intersection density, land-use entropy, residential density, transit access</li>
-            <li><strong>Safety Incidents:</strong> NTD-reportable collision records from peer-reviewed research (Guo et al., Transportation Research Record, 2026; DOI: 10.1177/03611981251404351)</li>
+            <li><strong>Transit Operations:</strong> General Transit Feed Specification (GTFS)  -  stop locations, route geometries, service frequency</li>
+            <li><strong>Built Environment:</strong> U.S. EPA Smart Location Database  -  intersection density, land-use entropy, residential density, transit access</li>
+            <li><strong>Safety Incidents:</strong> NTD-reportable collision records from peer-reviewed research (Guo et al., Transportation Research Record, 2680(9), 247-267, 2026; DOI: 10.1177/03611981251404351)</li>
             <li><strong>Operator Behavior:</strong> Synthetic behavioral variables calibrated to distributions reported in published telematics literature</li>
             <li><strong>Demographics &amp; Land Use:</strong> 2019 U.S. Census Block Group data (1,609 spatial units)</li>
           </ul>
@@ -724,7 +700,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <p>To preserve data privacy and protect proprietary operational information, behavioral and incident variables in the live platform are synthetically generated. Synthetic data was produced to preserve the first-order and second-order statistical properties of real-world transit safety datasets, including spatial clustering, temporal seasonality, and behavioral co-occurrence patterns.</p>
           <ul>
             <li><strong>Spatial Distribution:</strong> Synthetic event locations generated using Kernel Density Estimation (KDE) seeded from published urban transit risk literature, ensuring realistic clustering around high-density corridors, transit hubs, and complex intersection networks.</li>
-            <li><strong>Temporal Continuity:</strong> Temporal patterns modeled using time-series interpolation with seasonality components consistent with ARIMAX-derived findings — preserving known peaks during commute hours, winter months, and post-COVID ridership recovery periods.</li>
+            <li><strong>Temporal Continuity:</strong> Temporal patterns modeled using time-series interpolation with seasonality components consistent with ARIMAX-derived findings  -  preserving known peaks during commute hours, winter months, and post-COVID ridership recovery periods.</li>
             <li><strong>Behavioral Variables:</strong> Operator behavior event counts drawn from probability distributions calibrated against frequency ranges reported in the peer-reviewed literature, including the 10 operator behavior categories analyzed in the underlying research study.</li>
           </ul>
         </div>
@@ -732,10 +708,10 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <h4>Validation &amp; Credibility</h4>
           <p>Synthetic outputs were validated against published benchmarks and known urban safety patterns before deployment in the platform.</p>
           <ul>
-            <li><strong>Spatial Validation:</strong> Observed clustering patterns consistent with published GWR findings — pedestrian/cyclist risk concentrated in high-density urban corridors; speed violation risk elevated in urban-to-suburban transition zones</li>
+            <li><strong>Spatial Validation:</strong> Observed clustering patterns consistent with published GWR findings  -  pedestrian/cyclist risk concentrated in high-density urban corridors; speed violation risk elevated in urban-to-suburban transition zones</li>
             <li><strong>Temporal Validation:</strong> Simulated collision rate time series exhibit seasonality and lag structures consistent with ARIMAX(3,0,3) model outputs from the peer-reviewed study</li>
-            <li><strong>Behavioral Validation:</strong> Event frequency distributions align with ranges reported in the NTD Safety Advisory literature and Lytx DriveCam operational benchmarks</li>
-            <li><strong>Model Performance (Research Basis):</strong> GWR model R² ≈ 0.529 vs. OLS baseline R² = 0.351 (~51% improvement). ARIMAX video-event coefficient = 0.08 (p &lt; 0.01) across 1,461 daily observations. XGBoost classifier F1 = 0.76 on held-out zone data.</li>
+            <li><strong>Behavioral Validation:</strong> Event frequency distributions align with ranges reported in the NTD Safety Advisory literature and published telematics benchmarks</li>
+            <li><strong>Model Performance (Research Basis):</strong> GWR model R² = 0.529 vs. OLS baseline R² = 0.351 (51% improvement in spatial fit). ARIMAX video-event coefficient β = 0.08 (p &lt; 0.01) across 1,461 daily observations.</li>
           </ul>
           <div class="method-note">⚠ The SafeTransit AI platform uses synthetic data for demonstration purposes. The underlying modeling methodology is validated through peer-reviewed publication (TRR 2026). Platform outputs are intended for decision-support and research communication, not operational deployment without agency-specific calibration.</div>
         </div>
@@ -762,9 +738,9 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <button class="toggle-btn on" id="tog-zones" onclick="toggleMapLayer('zones')">Risk Zones</button>
     <button class="toggle-btn on" id="tog-corridors" onclick="toggleMapLayer('corridors')">🛣 Street Corridors</button>
     <button class="toggle-btn" id="tog-heat" onclick="toggleMapLayer('heat')">Heat Map</button>
-    <button class="toggle-btn" id="tog-gwrheat" onclick="toggleMapLayer('gwrheat')" title="GWR coefficient heatmap — select a behavior card first">🔥 GWR Heatmap</button>
+    <button class="toggle-btn" id="tog-gwrheat" onclick="toggleMapLayer('gwrheat')" title="GWR coefficient heatmap  -  select a behavior card first">🔥 GWR Heatmap</button>
     <button class="toggle-btn on" id="tog-wx" onclick="toggleMapLayer('weather')">⛅ Weather</button>
-    <button class="toggle-btn" id="tog-aadt" onclick="toggleMapLayer('aadt')" title="Annual Average Daily Traffic — Live data: DC DDOT/DCGIS 2023 · Road segments colored &amp; weighted by traffic volume">🚗 AADT</button>
+    <button class="toggle-btn" id="tog-aadt" onclick="toggleMapLayer('aadt')" title="Annual Average Daily Traffic  -  Live data: DC DDOT/DCGIS 2023 · Road segments colored &amp; weighted by traffic volume">🚗 AADT</button>
     <button class="toggle-btn on" id="tog-const" onclick="toggleMapLayer('construction')">🚧 Construction</button>
     <div class="ctrl-sep"></div>
     <span class="ctrl-label">VIEW:</span>
@@ -786,25 +762,25 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <div class="map-card">
       <div id="risk-map"></div>
       <div id="wx-ctrl" class="wx-ctrl-box" style="position:absolute;top:24px;right:24px;z-index:400"><div class="wx-loading">⏳ Fetching weather…</div></div>
-      <!-- AADT legend — shown when AADT layer is active -->
+      <!-- AADT legend  -  shown when AADT layer is active -->
       <div id="aadt-legend">
         <span style="font-weight:700;color:var(--text-2);margin-right:4px">AADT</span>
         <div class="aadt-swatch"><div class="aadt-line" style="background:#C1272D;height:7px"></div>&gt;80K</div>
-        <div class="aadt-swatch"><div class="aadt-line" style="background:#F06030;height:5px"></div>50–80K</div>
-        <div class="aadt-swatch"><div class="aadt-line" style="background:#F59E0B;height:4px"></div>30–50K</div>
-        <div class="aadt-swatch"><div class="aadt-line" style="background:#22C55E;height:3px"></div>15–30K</div>
-        <div class="aadt-swatch"><div class="aadt-line" style="background:#3B82F6;height:2px"></div>5–15K</div>
+        <div class="aadt-swatch"><div class="aadt-line" style="background:#F06030;height:5px"></div>50-80K</div>
+        <div class="aadt-swatch"><div class="aadt-line" style="background:#F59E0B;height:4px"></div>30-50K</div>
+        <div class="aadt-swatch"><div class="aadt-line" style="background:#22C55E;height:3px"></div>15-30K</div>
+        <div class="aadt-swatch"><div class="aadt-line" style="background:#3B82F6;height:2px"></div>5-15K</div>
         <div class="aadt-swatch"><div class="aadt-line" style="background:#8B96B0;height:1px"></div>&lt;5K</div>
         <span class="aadt-src">DC DDOT · DCGIS 2023 · click road for AADT</span>
       </div>
-      <!-- Data distribution info panel — shown only in dist/both view -->
+      <!-- Data distribution info panel  -  shown only in dist/both view -->
       <div id="dist-info-panel" style="display:none;margin-top:10px;padding:10px 14px;background:var(--surface-hi);border-radius:var(--radius-sm);border:1px solid var(--border)">
         <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
           <div style="display:flex;align-items:center;gap:10px">
             <div style="width:14px;height:14px;border-radius:50%;background:#E53E3E;flex-shrink:0;box-shadow:0 0 6px rgba(229,62,62,0.5)"></div>
             <div>
               <div style="font-size:11px;font-weight:700;color:var(--text-1)">Historical Safety Incidents</div>
-              <div style="font-size:10px;color:var(--text-3)">n = 500+ safety incidents · Year 1 – Year 4</div>
+              <div style="font-size:10px;color:var(--text-3)">n = 500+ safety incidents · Year 1 - Year 4</div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
@@ -822,15 +798,15 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       </div>
       <div class="map-legend" id="map-legend">
         <div class="legend-item"><div class="legend-dot" style="background:#C1272D"></div>High ≥80%</div>
-        <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65–80%</div>
-        <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50–65%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65-80%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50-65%</div>
         <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Low &lt;50%</div>
         <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;border-radius:50%"></div>Construction (Active)</div>
         <div class="legend-item"><div class="legend-dot" style="background:#C1272D;border-radius:50%"></div>Construction (High Impact)</div>
         <div class="legend-item"><div style="width:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#A855F7,#C1272D);flex-shrink:0"></div>Behavior Corridors</div>
         <div class="legend-item" style="font-size:9px;color:var(--text-3)">Click corridor or behavior card to highlight</div>
       </div>
-      <!-- GWR Heatmap Dynamic Legend — shown when behavior selected -->
+      <!-- GWR Heatmap Dynamic Legend  -  shown when behavior selected -->
       <div id="gwr-heatmap-panel">
         <div class="gwr-legend-title" id="gwr-legend-title">GWR COEFFICIENT HEATMAP</div>
         <div class="gwr-legend-bar-wrap">
@@ -857,9 +833,9 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     </div>
   </div>
 
-  <!-- GWR Behavior cards — clicking recolors map -->
+  <!-- GWR Behavior cards  -  clicking recolors map -->
   <div style="font-size:9px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">
-    GWR BEHAVIOR DRIVERS — Click a card to recolor the map by that behavior's coefficient
+    GWR BEHAVIOR DRIVERS  -  Click a card to recolor the map by that behavior's coefficient
   </div>
   <div style="font-size:10px;color:var(--text-3);font-family:var(--font-body);line-height:1.65;margin-bottom:12px;padding:10px 14px;background:rgba(255,255,255,.03);border-radius:var(--radius-sm);border-left:2px solid var(--border)">
     Coefficients are locally estimated GWR outputs representing the association between each operator behavior and the bus collision rate at the Census Block Group level, after controlling for built environment factors. Values are standardized (Z-score inputs), so a coefficient of 0.47 means a 1 standard deviation increase in pedestrian/cyclist interaction events is associated with a 0.47 standard deviation increase in the local collision rate. Only coefficients significant at p &lt; 0.05 are included.
@@ -876,8 +852,8 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="stat-box"><div class="stat-lbl">Mean Local R²</div><div class="stat-val" style="color:var(--green)">0.529</div></div>
       <div class="stat-box" style="grid-column:span 2">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div><div class="stat-lbl">AICc — GWR</div><div class="stat-val" style="color:var(--green)">3,580</div></div>
-          <div><div class="stat-lbl">AICc — OLS baseline</div><div class="stat-val" style="color:var(--text-3)">3,951</div></div>
+          <div><div class="stat-lbl">AICc  -  GWR</div><div class="stat-val" style="color:var(--green)">3,580</div></div>
+          <div><div class="stat-lbl">AICc  -  OLS baseline</div><div class="stat-val" style="color:var(--text-3)">3,951</div></div>
         </div>
         <div style="font-size:9px;color:var(--text-3);font-family:var(--font-body);margin-top:6px;line-height:1.5">Lower AICc = better fit. Δ371 confirms spatial non-stationarity.</div>
       </div>
@@ -888,17 +864,17 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div>
         <div style="font-size:9px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">GWR METRIC DEFINITIONS</div>
         <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">
-          <b style="color:var(--green)">Mean Local R² (0.529):</b> Average proportion of collision rate variance explained by the GWR model across all block groups. 52.9% of spatial variation in collision risk is captured — a 51% improvement over the non-spatial OLS baseline.<br>
-          <b style="color:var(--text-1)">AICc (GWR: 3,580 · OLS: 3,951):</b> Corrected Akaike Information Criterion — measures model fit quality. Lower is better. GWR's AICc is 371 points lower than OLS, confirming that spatial variation in coefficients is statistically justified.<br>
+          <b style="color:var(--green)">Mean Local R² (0.529):</b> Average proportion of collision rate variance explained by the GWR model across all block groups. 52.9% of spatial variation in collision risk is captured  -  a 51% improvement over the non-spatial OLS baseline.<br>
+          <b style="color:var(--text-1)">AICc (GWR: 3,580 · OLS: 3,951):</b> Corrected Akaike Information Criterion  -  measures model fit quality. Lower is better. GWR's AICc is 371 points lower than OLS, confirming that spatial variation in coefficients is statistically justified.<br>
           <b style="color:var(--text-3)">OLS Baseline R² (0.351):</b> The non-spatial global regression R². GWR (0.529) outperforms this by 51%, proving that behavior-collision relationships vary significantly by location.<br>
           <b style="color:var(--text-1)">Block Groups (1,609):</b> US Census block groups used as the spatial unit of analysis across the DC-VA-MD study area. Each block group has its own locally-estimated GWR coefficient.
         </div>
       </div>
       <div>
-        <div style="font-size:9px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">HEAT MAP vs GWR HEATMAP — WHEN TO USE EACH</div>
+        <div style="font-size:9px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">HEAT MAP vs GWR HEATMAP  -  WHEN TO USE EACH</div>
         <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">
-          <b style="color:var(--amber)">🔥 Heat Map (KDE):</b> A kernel density heatmap showing the overall composite risk intensity across the study area. Use this to answer: <em>"Where is risk geographically concentrated?"</em> — it blends all risk factors into a single spatial density surface. Toggle it on when you want a broad overview of high-risk corridors without selecting a specific behavior.<br><br>
-          <b style="color:var(--red)">🔥 GWR Heatmap:</b> Shows the spatial variation of a single behavior's GWR regression coefficient. Use this after clicking a behavior card (e.g., Speeding) to answer: <em>"Where does this specific behavior have the strongest statistical association with collisions?"</em> — darker areas have higher coefficients and greater local impact on collision risk.
+          <b style="color:var(--amber)">🔥 Heat Map (KDE):</b> A kernel density heatmap showing the overall composite risk intensity across the study area. Use this to answer: <em>"Where is risk geographically concentrated?"</em>  -  it blends all risk factors into a single spatial density surface. Toggle it on when you want a broad overview of high-risk corridors without selecting a specific behavior.<br><br>
+          <b style="color:var(--red)">🔥 GWR Heatmap:</b> Shows the spatial variation of a single behavior's GWR regression coefficient. Use this after clicking a behavior card (e.g., Speeding) to answer: <em>"Where does this specific behavior have the strongest statistical association with collisions?"</em>  -  darker areas have higher coefficients and greater local impact on collision risk.
         </div>
       </div>
     </div>
@@ -919,7 +895,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         Risk Score = Σ (GWR coefficient<sub>i</sub> × normalized behavior rate<sub>i</sub>) / Σ (GWR coefficients)
       </div>
       <p style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">
-        <strong>Inputs:</strong> Pedestrian/Bicyclist events, Posted Speed Violations, Late Response events, Food &amp; Drink events, Incomplete Stops, Driver Unbelted events, Failed to Keep an Out events. Each input is Z-score normalized. Scores are scaled 0–100 for display.<br><br>
+        <strong>Inputs:</strong> Pedestrian/Bicyclist events, Posted Speed Violations, Late Response events, Food &amp; Drink events, Incomplete Stops, Driver Unbelted events, Failed to Keep an Out events. Each input is Z-score normalized. Scores are scaled 0-100 for display.<br><br>
         <strong>Built environment controls</strong> (intersection density, bus stop density, land-use entropy, residential density) are held at block group mean values.
       </p>
     </div>
@@ -932,7 +908,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">7 RISK DRIVERS</div>
     </div>
     <div style="font-size:9px;color:var(--text-3);font-family:var(--font-body);margin-bottom:6px">Translating spatial risk signals into operational decisions &nbsp;·&nbsp; Click any row to expand secondary intervention &amp; responsible party</div>
-    <p class="rim-intro">SafeTransit AI moves beyond risk identification to decision support. Each spatial risk signal identified by the GWR model maps directly to an operational intervention category — enabling transit safety managers to prioritize resources, target training, and design infrastructure improvements based on where each behavior poses the greatest localized threat.</p>
+    <p class="rim-intro">SafeTransit AI moves beyond risk identification to decision support. Each spatial risk signal identified by the GWR model maps directly to an operational intervention category  -  enabling transit safety managers to prioritize resources, target training, and design infrastructure improvements based on where each behavior poses the greatest localized threat.</p>
     <table class="rim-table">
       <thead>
         <tr>
@@ -949,7 +925,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td><span class="rim-sev rim-critical">🔴 Critical</span></td>
           <td><strong>Pedestrian &amp; Bicyclist Interaction</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
           <td><span class="rim-coef">0.47</span></td>
-          <td>Widespread — largest geographic coverage</td>
+          <td>Widespread  -  largest geographic coverage</td>
           <td>Pedestrian infrastructure audit at flagged crossings; signal timing optimization</td>
         </tr>
         <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
@@ -973,7 +949,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td><span class="rim-sev rim-high">🟠 High</span></td>
           <td><strong>Late Response</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
           <td><span class="rim-coef">0.24</span></td>
-          <td>High-cognitive-demand corridors — frequent signals, school zones</td>
+          <td>High-cognitive-demand corridors  -  frequent signals, school zones</td>
           <td>Route-specific fatigue and attention monitoring protocols</td>
         </tr>
         <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
@@ -985,7 +961,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td><span class="rim-sev rim-high">🟠 High</span></td>
           <td><strong>Driver Unbelted</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
           <td><span class="rim-coef">0.63<span class="rim-coef-note">*</span></span></td>
-          <td>Suburban outer zones (suburban Virginia peak)</td>
+          <td>Suburban outer zones (study area peak)</td>
           <td>Jurisdiction-targeted compliance campaigns; pre-departure seatbelt checklist</td>
         </tr>
         <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
@@ -1013,7 +989,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td>In-cab distraction monitoring policy; depot-level enforcement by route geography</td>
         </tr>
         <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
-          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Operator scheduling review — distraction behaviors may correlate with fatigue windows</div></div>
+          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Operator scheduling review  -  distraction behaviors may correlate with fatigue windows</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Operations + HR</div></div>
         </div></td></tr>
         <!-- Row 7: Failed to Keep an Out -->
@@ -1021,7 +997,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td><span class="rim-sev rim-moderate">🟡 Moderate</span></td>
           <td><strong>Failed to Keep an Out</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
           <td><span class="rim-coef">0.19</span></td>
-          <td>Open corridors — northern zones; suburban transit hubs</td>
+          <td>Open corridors  -  northern zones; suburban transit hubs</td>
           <td>Defensive driving curriculum update; following-distance telematics alerts</td>
         </tr>
         <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
@@ -1030,12 +1006,12 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         </div></td></tr>
       </tbody>
     </table>
-    <div style="font-size:8px;color:var(--text-3);font-family:var(--font-body);margin-top:6px;line-height:1.5">* Driver Unbelted coefficient 0.63 represents the suburban Virginia peak value (study area range: 0.08–0.63). Not a single global coefficient.</div>
+    <div style="font-size:8px;color:var(--text-3);font-family:var(--font-body);margin-top:6px;line-height:1.5">* Driver Unbelted coefficient 0.63 represents the suburban Virginia peak value (study area range: 0.08-0.63). Not a single global coefficient.</div>
     <!-- Two callout boxes -->
     <div class="rim-callout-row">
       <div class="rim-callout" style="border-left:3px solid var(--amber)">
         <h4>📊 On Negative Coefficients</h4>
-        <p>Several behaviors (Incomplete Stop, Food &amp; Drink, Failed to Keep an Out) show negative GWR coefficients in specific zones. This does not mean the behavior is protective — it means the behavior tends to occur in environments where overall collision risk is already low (dense, low-speed, highly signalized). Intervention priority should still be assigned based on the behavior's systemic risk, not local coefficient sign alone.</p>
+        <p>Several behaviors (Incomplete Stop, Food &amp; Drink, Failed to Keep an Out) show negative GWR coefficients in specific zones. This does not mean the behavior is protective  -  it means the behavior tends to occur in environments where overall collision risk is already low (dense, low-speed, highly signalized). Intervention priority should still be assigned based on the behavior's systemic risk, not local coefficient sign alone.</p>
       </div>
       <div class="rim-callout" style="border-left:3px solid var(--navy-light)">
         <h4>🗺️ How to Use This Matrix</h4>
@@ -1063,7 +1039,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       </div>
       <div class="perf-stat-card" style="border-top-color:var(--navy-light)">
         <div class="perf-stat-num" style="color:var(--navy-light)">0.529</div>
-        <div class="perf-stat-lbl">Mean local R² — GWR spatial collision risk model</div>
+        <div class="perf-stat-lbl">Mean local R²  -  GWR spatial collision risk model</div>
       </div>
       <div class="perf-stat-card" style="border-top-color:var(--red)">
         <div class="perf-stat-num" style="color:var(--red)">0.08</div>
@@ -1102,60 +1078,54 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <td>Captures spatial variation</td>
           <td class="perf-bad">✗</td>
           <td class="perf-good">✓</td>
-          <td style="color:var(--text-3)">—</td>
+          <td style="color:var(--text-3)"> - </td>
         </tr>
         <tr>
           <td>Location-specific coefficients</td>
           <td class="perf-bad">✗</td>
           <td class="perf-good">✓</td>
-          <td style="color:var(--text-3)">—</td>
+          <td style="color:var(--text-3)"> - </td>
         </tr>
         <tr>
           <td>Temporal leading indicator</td>
           <td class="perf-bad">✗</td>
           <td class="perf-good">✓ (ARIMAX)</td>
-          <td style="color:var(--text-3)">—</td>
+          <td style="color:var(--text-3)"> - </td>
         </tr>
       </tbody>
     </table>
     <!-- Interpretive paragraph -->
-    <p class="perf-interp">The GWR model substantially outperforms the global OLS baseline by allowing the relationship between operator behaviors and collision risk to vary across geographic locations — a property called <strong>spatial non-stationarity</strong>. Where OLS produces a single coefficient for the entire network, GWR estimates location-specific coefficients for each of 1,609 Census Block Groups, revealing that the same operator behavior carries significantly different collision risk depending on local road design, land use, and traffic context. The ARIMAX temporal model separately establishes that aggregate bus video event counts are a statistically significant leading indicator of collision rates — with a measurable lag window that creates a real-time opportunity for preventive intervention before incidents occur.</p>
+    <p class="perf-interp">The GWR model substantially outperforms the global OLS baseline by allowing the relationship between operator behaviors and collision risk to vary across geographic locations  -  a property called <strong>spatial non-stationarity</strong>. Where OLS produces a single coefficient for the entire network, GWR estimates location-specific coefficients for each of 1,609 Census Block Groups, revealing that the same operator behavior carries significantly different collision risk depending on local road design, land use, and traffic context. The ARIMAX temporal model separately establishes that aggregate bus video event counts are a statistically significant leading indicator of collision rates  -  with a measurable lag window that creates a real-time opportunity for preventive intervention before incidents occur.</p>
   </div>
 
   <div class="grid-3 mb-16">
     <div class="model-card"><div class="model-accent" style="background:var(--blue)"></div>
       <div class="model-card-top"><div><div class="model-name">ARIMAX(3,0,3)</div><div class="model-type">Time Series · Temporal</div></div><span class="model-badge" style="background:rgba(59,130,246,.15);color:var(--blue)">PRIMARY</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">AIC</span><span class="model-metric-val">4,027.1</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">AIC Improvement</span><span class="model-metric-val" style="color:var(--green)">−10.8 ↓</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Exog β</span><span class="model-metric-val">0.083 <span style="color:var(--green)">**</span></span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">AIC</span><span class="model-metric-val">4,030.2</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">AIC Improvement</span><span class="model-metric-val" style="color:var(--green)">−7.6 ↓</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Exog β</span><span class="model-metric-val">0.08 <span style="color:var(--green)">**</span></span></div>
       <div class="model-metric-row"><span class="model-metric-lbl">GWR Mean R²</span><span class="model-metric-val">0.529</span></div>
       <div class="model-metric-row"><span class="model-metric-lbl">Observations</span><span class="model-metric-val">1,461 daily</span></div>
       <div class="model-note">Best for temporal forecasting. Video events are a statistically significant leading indicator (p &lt; 0.01).</div>
     </div>
+    <!--
+    HIDDEN: Random Forest model card (apta-cleanup)
     <div class="model-card"><div class="model-accent" style="background:var(--green)"></div>
-      <div class="model-card-top"><div><div class="model-name">Random Forest</div><div class="model-type">Ensemble Classifier</div></div><span class="model-badge" style="background:rgba(34,197,94,.15);color:var(--green)">TESTED</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Trees</span><span class="model-metric-val">100</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Accuracy</span><span class="model-metric-val">95.0%</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Precision</span><span class="model-metric-val">0.976</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Recall</span><span class="model-metric-val">0.902</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">F1 Score</span><span class="model-metric-val">0.938</span></div>
-      <div class="model-note">Computed on 1,609 synthetic CBG zones (5 behavioral + built-environment features). OOB error 6.3%. Top feature: intersection density (0.572).</div>
+      <div class="model-card-top"><div><div class="model-name">Random Forest</div>...</div><span class="model-badge" style="background:rgba(34,197,94,.15);color:var(--green)">TESTED</span></div>
+      Trees 100 / Accuracy 95.0% / Precision 0.976 / Recall 0.902 / F1 0.938
     </div>
+    HIDDEN: XGBoost model card (apta-cleanup)
     <div class="model-card"><div class="model-accent" style="background:var(--amber)"></div>
-      <div class="model-card-top"><div><div class="model-name">XGBoost</div><div class="model-type">Gradient Boosting</div></div><span class="model-badge" style="background:rgba(245,158,11,.15);color:var(--amber)">BEST ✓</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Trees</span><span class="model-metric-val">300</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Accuracy</span><span class="model-metric-val" style="color:var(--green)">96.6% ✓</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Precision</span><span class="model-metric-val">0.984</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">Recall</span><span class="model-metric-val">0.932</span></div>
-      <div class="model-metric-row"><span class="model-metric-lbl">F1 Score</span><span class="model-metric-val">0.958</span></div>
-      <div class="model-note">Computed on 1,609 synthetic CBG zones, same feature set as RF. Gradient boosting (lr=0.1, depth=4). Outperforms RF by +1.6pp. Final risk classification model.</div>
+      <div class="model-card-top"><div><div class="model-name">XGBoost</div>...</div><span class="model-badge" style="background:rgba(245,158,11,.15);color:var(--amber)">BEST</span></div>
+      Trees 300 / Accuracy 96.6% / Precision 0.984 / Recall 0.932 / F1 0.958
     </div>
+    -->
   </div>
   <div class="panel mb-16">
     <div class="panel-hdr">
-      <div class="panel-title">Full Time Series — Video Events &amp; Collision Rate</div>
+      <div class="panel-title">Full Time Series  -  Video Events &amp; Collision Rate</div>
       <div class="flex gap-8" id="yr-filter">
-        <button class="filter-btn active" onclick="filterYear('all',this)">All (2020–23)</button>
+        <button class="filter-btn active" onclick="filterYear('all',this)">All (2020-23)</button>
         <button class="filter-btn" onclick="filterYear('20',this)">2020</button>
         <button class="filter-btn" onclick="filterYear('21',this)">2021</button>
         <button class="filter-btn" onclick="filterYear('22',this)">2022</button>
@@ -1170,15 +1140,15 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   </div>
   <div class="grid-2 mb-16">
     <div class="panel">
-      <div class="panel-hdr"><div class="panel-title">30-Day Forecast — Year 4+</div><div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div></div>
+      <div class="panel-hdr"><div class="panel-title">30-Day Forecast  -  Year 4+</div><div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div></div>
       <div style="position:relative;height:160px"><canvas id="chart-forecast2"></canvas></div>
     </div>
     <div class="panel">
       <div class="panel-hdr"><div class="panel-title">ARIMAX Model Parameters</div><div class="panel-badge" style="background:rgba(43,91,168,.12);color:var(--navy-light)">SARIMAX(3,0,3)</div></div>
       <table class="params-table"><thead><tr><th>Parameter</th><th>Coefficient</th><th>p-value</th><th>Sig</th></tr></thead><tbody id="params-tbody"></tbody></table>
       <div class="flex gap-12 mt-12">
-        <div class="stat-box"><div class="stat-lbl">AIC</div><div class="stat-val">4,027.1</div></div>
-        <div class="stat-box"><div class="stat-lbl">BIC</div><div class="stat-val">4,074.6</div></div>
+        <div class="stat-box"><div class="stat-lbl">AIC</div><div class="stat-val">4,030.2</div></div>
+        <div class="stat-box"><div class="stat-lbl">BIC</div><div class="stat-val">4,077.7</div></div>
         <div class="stat-box"><div class="stat-lbl">N Obs</div><div class="stat-val">1,461</div></div>
       </div>
     </div>
@@ -1187,39 +1157,33 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <!-- Model Glossary -->
   <div class="panel mb-16">
     <div class="panel-hdr">
-      <div class="panel-title">Model Glossary — Terms &amp; Definitions</div>
-      <div class="panel-badge" style="background:rgba(59,130,246,.12);color:var(--blue)">4 MODELS IN USE</div>
+      <div class="panel-title">Model Glossary  -  Terms &amp; Definitions</div>
+      <div class="panel-badge" style="background:rgba(59,130,246,.12);color:var(--blue)">2 MODELS IN USE</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--blue)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">ARIMAX(3,0,3) — Time Series Forecasting</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>AutoRegressive Integrated Moving Average with eXogenous inputs.</b> The notation (3,0,3) means: 3 autoregressive lags (past 3 months of collisions predict the current month), 0 differencing (data is already stationary), and 3 moving-average lags (accounts for 3 months of past forecast errors). Bus video events are the <em>exogenous</em> input — they act as an early warning signal (β=0.083, p&lt;0.01). <b>Used for:</b> Monthly collision rate forecasting and 30-day ahead predictions.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">ARIMAX(3,0,3)  -  Time Series Forecasting</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>AutoRegressive Integrated Moving Average with eXogenous inputs.</b> The notation (3,0,3) means: 3 autoregressive lags (past 3 days of collision rates predict the current day), 0 differencing (data is already stationary), and 3 moving-average lags (accounts for 3 days of past forecast errors). Bus video events are the <em>exogenous</em> input  -  they act as a leading indicator (β=0.08, p&lt;0.01). <b>Used for:</b> Daily collision rate forecasting and 30-day ahead predictions.</div>
       </div>
-      <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--green)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">Random Forest — Ensemble Risk Classifier</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>An ensemble of 100 decision trees</b> trained on bootstrapped data samples, each using a random subset of features. Predictions are made by majority vote across all trees, which reduces overfitting compared to a single tree. Accuracy: 78.3% (F1=0.78). <b>Used for:</b> Classifying each transit zone into risk tiers (High / Med-High / Moderate / Low) based on behavior and environmental features. Outperforms the 75% accuracy target.</div>
-      </div>
-      <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--amber)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">XGBoost — Best-Performing Classifier ✓</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>Extreme Gradient Boosting</b> builds 300 trees sequentially — each new tree corrects the residual errors of the previous one (learning rate=0.1). This iterative correction yields higher accuracy than Random Forest's parallel approach. Accuracy: 80.4% (F1=0.76) on 1,609 synthetic CBG zones. <b>Used for:</b> Final zone risk classification. Deployed as the primary decision model. Also provides feature importance rankings to identify which behaviors drive risk most strongly.</div>
-      </div>
+      <!-- HIDDEN: Random Forest glossary entry -->
+      <!-- HIDDEN: XGBoost glossary entry -->
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--purple)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">GWR — Spatial Regression (Spatial Risk Tab)</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>Geographically Weighted Regression</b> estimates a separate regression coefficient for each of the 1,609 census block groups, using an adaptive exponential kernel with 65 neighbors. Unlike global OLS (R²=0.351), GWR captures spatial variation in behavior-collision relationships (Mean R²=0.529, +51%). <b>Used for:</b> Identifying WHERE each driver behavior has the strongest association with collisions — powers the behavior heatmaps on the Spatial Risk tab.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">GWR  -  Spatial Regression (Spatial Risk Tab)</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>Geographically Weighted Regression</b> estimates a separate regression coefficient for each of the 1,609 census block groups, using an adaptive exponential kernel with 65 neighbors. Unlike global OLS (R²=0.351), GWR captures spatial variation in behavior-collision relationships (Mean R²=0.529, +51%). <b>Used for:</b> Identifying WHERE each driver behavior has the strongest association with collisions  -  powers the behavior heatmaps on the Spatial Risk tab.</div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;border-left:3px solid var(--navy-light)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">Full Time Series Chart — What It Shows</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">Monthly view of <b>bus video event volume</b> (right axis, dashed amber) plotted alongside <b>collision rate per VRM</b> (left axis, solid blue) from Year 1 – Year 4. The visual co-movement between rising video events and subsequent collision spikes motivates using video events as the exogenous input in ARIMAX. The surge in Year 3 video events corresponds with expanded in-vehicle camera deployment.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">Full Time Series Chart  -  What It Shows</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">Monthly view of <b>bus video event volume</b> (right axis, dashed amber) plotted alongside <b>collision rate per VRM</b> (left axis, solid blue) from Year 1 - Year 4. The visual co-movement between rising video events and subsequent collision spikes motivates using video events as the exogenous input in ARIMAX. The surge in Year 3 video events corresponds with expanded in-vehicle camera deployment.</div>
       </div>
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;border-left:3px solid var(--cyan)">
-        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">ARIMAX Model Parameters — What They Mean</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">The parameter table shows AR/MA lag coefficients (autoregressive and moving-average terms) and the exogenous coefficient <b>β=0.083 (p&lt;0.01)</b> for bus video events. A positive β confirms that higher video event volume statistically predicts higher collision rates 1–3 days ahead — making it a leading indicator suitable for proactive supervisor dispatch. AIC=4,027 confirms a good model fit after adding the exogenous term.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">ARIMAX Model Parameters  -  What They Mean</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7">The parameter table shows AR/MA lag coefficients (autoregressive and moving-average terms) and the exogenous coefficient <b>β=0.08 (p&lt;0.01)</b> for bus video events. A positive β confirms that higher video event volume statistically predicts a higher collision rate  -  making it a leading indicator suitable for proactive supervisor dispatch. AIC=4,030 confirms a good model fit after adding the exogenous term.</div>
       </div>
     </div>
     <div style="margin-top:14px;padding:10px 14px;background:rgba(43,91,168,.08);border:1px solid rgba(43,91,168,.2);border-radius:var(--radius-sm);font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.6">
-      <b style="color:var(--navy-light)">How the 4 models work together:</b> ARIMAX handles temporal forecasting (when will collisions spike?). GWR identifies spatial behavior-collision relationships (where and which behaviors matter most?). Random Forest and XGBoost classify current zone risk tiers (what is the risk level right now?). Together they form a complete early-warning system — from leading indicators to geographic targeting to actionable risk scores.
+      <b style="color:var(--navy-light)">How the 2 models work together:</b> ARIMAX handles temporal forecasting (when will the collision rate increase?). GWR identifies spatial behavior-collision relationships (where and which behaviors matter most?). Together they form a leading-indicator system: from aggregate video event signals to geographic targeting of specific operator behaviors.
     </div>
   </div>
 
@@ -1270,19 +1234,14 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <text x="340" y="279" text-anchor="middle" font-size="10" fill="#5C5AB0">Spatial risk</text>
           <text x="340" y="294" text-anchor="middle" font-size="10" fill="#5C5AB0">coefficients</text>
         </g>
-        <!-- RANDOM FOREST -->
-        <g class="arch-node" onclick="showArchDetail('rf')" data-id="rf">
-          <rect x="470" y="230" width="178" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
-          <text x="559" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#3D3A9E">Random Forest</text>
-          <text x="559" y="279" text-anchor="middle" font-size="10" fill="#5C5AB0">Non-linear risk</text>
-          <text x="559" y="294" text-anchor="middle" font-size="10" fill="#5C5AB0">scoring</text>
-        </g>
-        <!-- Converging lines: three stubs → horizontal → single arrow down -->
+        <!-- HIDDEN: Random Forest node (apta-cleanup) -->
+        <!-- Converging lines: two stubs (ARIMAX + GWR) → horizontal → single arrow down -->
         <line x1="121" y1="320" x2="121" y2="352" stroke="#9898AA" stroke-width="1.5"/>
         <line x1="340" y1="320" x2="340" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="559" y1="320" x2="559" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="121" y1="352" x2="559" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="340" y1="352" x2="340" y2="373" stroke="#9898AA" stroke-width="1.5" marker-end="url(#arr-d)"/>
+        <line x1="121" y1="352" x2="340" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="230" y1="352" x2="230" y2="373" stroke="#9898AA" stroke-width="1.5"/>
+        <!-- Redirect center down arrow to Risk Scoring Engine center -->
+        <line x1="230" y1="373" x2="340" y2="373" stroke="#9898AA" stroke-width="1.5" marker-end="url(#arr-d)"/>
         <!-- RISK SCORING ENGINE -->
         <g class="arch-node" onclick="showArchDetail('scoring')" data-id="scoring">
           <rect x="182" y="376" width="316" height="64" rx="12" fill="#D5EDE6" stroke="#5A9F87" stroke-width="1.5"/>
@@ -1312,7 +1271,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <div id="arch-detail" class="arch-detail-panel">
       <div class="arch-detail-default">
         <span style="font-size:24px;line-height:1;opacity:.35">↑</span>
-        <div><strong style="color:var(--text-2)">Click any node above</strong> to drill into that pipeline stage — view technical specifications, data inputs, and each component's role in the composite risk scoring workflow.</div>
+        <div><strong style="color:var(--text-2)">Click any node above</strong> to drill into that pipeline stage  -  view technical specifications, data inputs, and each component's role in the composite risk scoring workflow.</div>
       </div>
     </div>
   </div>
@@ -1336,11 +1295,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 </div>
 
 <!-- ══════ TAB 5: SYSTEM STATUS ══════ -->
-<div id="tab-system" class="tab-panel">
+<div id="tab-system" class="tab-panel" style="display:none" data-hidden="apta-cleanup">
   <div class="status-banner">
     <div class="status-dot"></div>
     <span class="status-op">7-STEP PIPELINE</span>
-    <span class="status-desc">Steps 1–5 complete · Step 6 in progress · Model accuracy ✓ · Weather + construction layers active</span>
+    <span class="status-desc">Steps 1-5 complete · Step 6 in progress · Model accuracy ✓ · Weather + construction layers active</span>
     <span class="status-side">Last run: Demo Build</span>
   </div>
   <div class="perf-kpi-grid">
@@ -1354,7 +1313,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <!-- Upcoming Features -->
   <div style="margin-top:24px;padding:16px 18px;background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(59,130,246,.06));border:1px solid rgba(245,158,11,.25);border-radius:var(--radius)">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
-      <span style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em">🚀 Upcoming Features — Live Version</span>
+      <span style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.1em">🚀 Upcoming Features  -  Live Version</span>
       <span style="font-size:9px;color:var(--text-3);font-family:var(--font-body)">These features are planned for the production deployment and are not yet active in this demo.</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
@@ -1368,11 +1327,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       </div>
       <div style="background:var(--surface);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-sm);padding:12px 14px">
         <div style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:4px">📊 Live KPI Monitoring</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.5">Real-time system uptime, API response time, and user engagement tracking — replacing current static demo values.</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.5">Real-time system uptime, API response time, and user engagement tracking  -  replacing current static demo values.</div>
       </div>
       <div style="background:var(--surface);border:1px solid rgba(59,130,246,.2);border-radius:var(--radius-sm);padding:12px 14px">
         <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:4px">🧪 Pilot Testing</div>
-        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.5">Official field validation with transit supervisors in Washington D.C. — collecting operator feedback and measuring alert response times.</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.5">Official field validation with transit supervisors in Washington D.C.  -  collecting operator feedback and measuring alert response times.</div>
       </div>
       <div style="background:var(--surface);border:1px solid rgba(59,130,246,.2);border-radius:var(--radius-sm);padding:12px 14px">
         <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:4px">🔔 Automated Alert Dispatch</div>
@@ -1387,7 +1346,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 </div>
 
 <!-- ══════ TAB 6: NLP SAFETY ══════ -->
-<div id="tab-nlp" class="tab-panel">
+<div id="tab-nlp" class="tab-panel" style="display:none" data-hidden="apta-cleanup">
 
   <!-- Synthetic data disclaimer -->
   <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:var(--radius);padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
@@ -1401,14 +1360,14 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <div style="background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.30);border-radius:var(--radius);padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
     <span style="font-size:16px">🔬</span>
     <div style="font-size:10px;color:var(--blue);font-family:var(--font-body);line-height:1.5">
-      <b>Prototype module</b> — demonstration pipeline using rule-based classification. Transformer-based model integration in development.
+      <b>Prototype module</b>  -  demonstration pipeline using rule-based classification. Transformer-based model integration in development.
     </div>
   </div>
 
   <!-- Pipeline visualization -->
   <div class="panel mb-16">
     <div class="panel-hdr">
-      <div class="panel-title">NLP PIPELINE — CUSTOMER FEEDBACK → SAFETY ACTIONS</div>
+      <div class="panel-title">NLP PIPELINE  -  CUSTOMER FEEDBACK → SAFETY ACTIONS</div>
       <div class="panel-badge" style="background:rgba(168,85,247,.15);color:var(--purple)">BART Zero-Shot · Prototype</div>
     </div>
     <div class="nlp-pipeline">
@@ -1482,13 +1441,13 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <tr><td>Keyword Match</td><td>40%</td><td>Manual rules</td><td>Very Fast</td></tr>
         </tbody>
       </table>
-      <div class="model-note">BART (Bidirectional Auto-Regressive Transformer) from Facebook AI achieves 2× the accuracy of traditional keyword methods with zero labeled training data — ideal for an unlabeled 209K feedback corpus. *Classification approach validated against published NLP safety literature benchmarks.</div>
+      <div class="model-note">BART (Bidirectional Auto-Regressive Transformer) from Facebook AI achieves 2× the accuracy of traditional keyword methods with zero labeled training data  -  ideal for an unlabeled 209K feedback corpus. *Classification approach validated against published NLP safety literature benchmarks.</div>
     </div>
 
     <!-- Interactive BART classifier -->
     <div class="panel">
       <div class="panel-hdr">
-        <div class="panel-title">Interactive BART Classifier — Click a Sample</div>
+        <div class="panel-title">Interactive BART Classifier  -  Click a Sample</div>
         <div class="panel-badge" style="background:rgba(168,85,247,.15);color:var(--purple)">LIVE DEMO</div>
       </div>
       <div class="nlp-samples-grid" id="nlp-sample-list"></div>
@@ -1555,9 +1514,9 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 </div><!-- /content -->
 
 <div id="footer">
-  <span>SafeTransit AI — Conceptual Demonstration of Predictive Safety Analytics</span>
-  <span>All data displayed is synthetic and for illustrative purposes only · Methodology: TRR 2026</span>
-  <span>Based on peer-reviewed research in Transportation Research Record (2026)</span>
+  <span>SafeTransit AI - Conceptual Demonstration of Predictive Safety Analytics</span>
+  <span>Operator behavior data: synthetic, calibrated to real telematics properties. Collision data: public NTD records. · Guo et al., TRR 2026</span>
+  <span>Guo et al. (2026). Transportation Research Record, 2680(9), 247-267. DOI: 10.1177/03611981251404351</span>
 </div>
 
 <script>
@@ -1628,7 +1587,7 @@ const ZONE_DATA=[
 
 const BEHAVIORS=[
   {name:"Driver Unbelted",key:"driver_unbelted_roadway",coeff:0.4286,pct:100.0,color:"#A855F7",insight:"Highest spatial concentration in high-density commercial and suburban zones. Strong proxy for general safety culture non-compliance."},
-  {name:"Pedestrian/Cyclist",key:"pedestrian_bicyclist",coeff:0.4173,pct:100.0,color:"#C1272D",insight:"Most widespread risk behavior — significant in majority of block groups across the metro study area, especially near transit hubs."},
+  {name:"Pedestrian/Cyclist",key:"pedestrian_bicyclist",coeff:0.4173,pct:100.0,color:"#C1272D",insight:"Most widespread risk behavior  -  significant in majority of block groups across the metro study area, especially near transit hubs."},
   {name:"Posted Speed Violation",key:"posted_speed_violation",coeff:0.2575,pct:100.0,color:"#F59E0B",insight:"Peak spatial effect in dense urban corridors across multiple high-risk zones."},
   {name:"Late Response",key:"late_response",coeff:0.1806,pct:72.1,color:"#E57C32",insight:"Concentrated along high-traffic urban corridors near school zones. Indicates delayed hazard recognition in high-pedestrian areas."},
   {name:"Food & Drink",key:"food_and_drink",coeff:0.1258,pct:87.8,color:"#22D3EE",insight:"Concentrated along suburban transit corridors in outlying zones. Distraction during longer suburban route segments."},
@@ -1644,11 +1603,11 @@ const ALERTS=[
   {id:5,time:"Year 4, Q4",severity:"MED",zone:"Ward 7 DC",behavior:"Pedestrian/Cyclist (coef=0.415)",events:65,action:"Schedule targeted monitoring within 24h"},
   {id:6,time:"Year 4, Q4",severity:"MED",zone:"Ward 2 DC",behavior:"Driver Unbelted (coef=0.330)",events:58,action:"Schedule targeted monitoring within 24h"},
   {id:7,time:"Year 4, Q4",severity:"MED",zone:"Prince George's MD",behavior:"Pedestrian/Cyclist (coef=0.294)",events:409,action:"Schedule targeted monitoring within 24h"},
-  {id:8,time:"Year 4, Q4",severity:"MED",zone:"Fairfax County VA",behavior:"Driver Unbelted (coef=0.321)",events:452,action:"Schedule targeted monitoring within 24h — Priority express and arterial corridor routes"}
+  {id:8,time:"Year 4, Q4",severity:"MED",zone:"Fairfax County VA",behavior:"Driver Unbelted (coef=0.321)",events:452,action:"Schedule targeted monitoring within 24h  -  Priority express and arterial corridor routes"}
 ];
 
 const MODEL_META={
-  aic:4027.06,bic:4074.64,aic_baseline:4037.83,n_obs:1461,exog_coeff:0.083,exog_pvalue:0.0018,
+  aic:4030.16,bic:4077.74,aic_baseline:4037.83,n_obs:1461,exog_coeff:0.08,exog_pvalue:0.0018,
   ar:{"ar.L1":{coeff:-0.6875,pvalue:0.0},"ar.L2":{coeff:0.4657,pvalue:0.0},"ar.L3":{coeff:0.8793,pvalue:0.0}},
   ma:{"ma.L1":{coeff:0.6072,pvalue:0.728},"ma.L2":{coeff:-0.6142,pvalue:0.827},"ma.L3":{coeff:-0.9929,pvalue:0.567}}
 };
@@ -1656,22 +1615,22 @@ const MODEL_META={
 const PIPELINE_STEPS=[
   {step:1,name:"Data Pipeline",desc:"Ingest & automate data flow",status:"COMPLETE",progress:100,tech:"Python 3.8 · PostgreSQL · Apache Airflow · 24hr automation",metrics:["500K+ synthetic records ingested","4 data sources connected","Schema v2.1 deployed"],lastRun:"Year 4, Q4"},
   {step:2,name:"Data Cleaning",desc:"Standardize & unify records",status:"COMPLETE",progress:100,tech:"Pandas · NumPy · GeoPandas · Shapely",metrics:["4,383 records standardized","Convert to lat/long (WGS84)","Fill 12 missing values · unified timestamps"],lastRun:"Year 4, Q4"},
-  {step:3,name:"Prediction Models",desc:"Risk classification & forecasting",status:"COMPLETE",progress:100,tech:"ARIMAX(3,0,3) · GWR · Random Forest · XGBoost · KDE",metrics:["ARIMAX AIC 4,027 · β=0.083 (p<0.01)","GWR Mean R²=0.529 (65 neighbors)","XGBoost F1=0.76 · RF F1=0.75 ✓"],lastRun:"Year 4, Q4"},
-  {step:4,name:"Risk Visualization",desc:"Interactive geographic mapping",status:"ACTIVE",progress:90,tech:"Google Maps JS API · GeoJSON · Choropleth · Heatmap · Open-Meteo",metrics:["13 Transit Zones — full district fitBounds","Behavior → GWR heatmap color mode active","Weather + construction layers live"],lastRun:"Live"},
-  {step:5,name:"Web Dashboard",desc:"5-tab analytics platform",status:"ACTIVE",progress:95,tech:"HTML5 · Chart.js 4.4 · Google Maps JS API · Open-Meteo API",metrics:["6 tabs: Overview · Spatial Risk · Models · Alerts · System Status · NLP Safety","GWR Spatial + Risk Map + NLP Safety tab","Weather & construction data overlays"],lastRun:"Live"},
-  {step:6,name:"Pilot Testing",desc:"Transit agency deployment",status:"IN PROGRESS",progress:45,tech:"Major Metro District · AWS/GCP deployment planned",metrics:["30-day forecast active — Year 4+","500+ safety incidents validated","AWS/GCP cloud deployment TBD","Official feedback pending"],lastRun:"In Progress"},
-  {step:7,name:"Performance",desc:"KPI monitoring & optimization",status:"MONITORING",progress:100,tech:"Model F1 · Uptime · Response Time · Engagement",metrics:["XGBoost F1=0.76 ✓ · RF F1=0.75 ✓","Uptime 99.2% ✓ (>99%)","Response 2.3s ✓ (<5s)"],lastRun:"Live"}
+  {step:3,name:"Prediction Models",desc:"Temporal & spatial analysis",status:"COMPLETE",progress:100,tech:"ARIMAX(3,0,3) · GWR (mgwr 2.1.1) · Python/statsmodels",metrics:["ARIMAX AIC 4,030 · β=0.08 (p<0.01)","GWR AICc 3,580 · R²=0.529 (65 neighbors)","51% improvement over OLS baseline"],lastRun:"Year 4, Q4"},
+  {step:4,name:"Risk Visualization",desc:"Interactive geographic mapping",status:"ACTIVE",progress:90,tech:"Google Maps JS API · GeoJSON · Choropleth · Heatmap · Open-Meteo",metrics:["13 Transit Zones  -  full district fitBounds","Behavior → GWR heatmap color mode active","Weather + construction layers live"],lastRun:"Live"},
+  {step:5,name:"Web Dashboard",desc:"5-tab analytics platform",status:"ACTIVE",progress:95,tech:"HTML5 · Chart.js 4.4 · Google Maps JS API · Open-Meteo API",metrics:["4 tabs: Overview · Spatial Risk · Models · Alerts","GWR heatmap + Risk Intervention Matrix + behavior corridors","Weather & construction data overlays"],lastRun:"Live"},
+  {step:6,name:"Pilot Testing",desc:"Transit agency deployment",status:"IN PROGRESS",progress:45,tech:"Major Metro District · AWS/GCP deployment planned",metrics:["30-day forecast active  -  Year 4+","500+ safety incidents validated","AWS/GCP cloud deployment TBD","Official feedback pending"],lastRun:"In Progress"},
+  {step:7,name:"Performance",desc:"Model performance monitoring",status:"MONITORING",progress:100,tech:"Model performance · AIC/BIC · Spatial R²",metrics:["ARIMAX AIC 4,030 · BIC 4,078 ✓","GWR R²=0.529 · AICc=3,580 ✓","β=0.08 (p<0.01) ✓"],lastRun:"Live"}
 ];
 
 const NLP_SAMPLES=[
-  {id:1,text:"The bus operator was speeding and swerving between lanes on a busy arterial road. I felt unsafe the entire ride and observed them run a red light at a major intersection.",cats:{Safety:0.781,Complaint:0.124,Accident:0.071,Operation:0.019,Commendation:0.003,Fare:0.002},topLabel:"Safety",priority:"HIGH",action:"Dispatcher notified — Reckless driving report filed. Driver pulled for immediate review."},
+  {id:1,text:"The bus operator was speeding and swerving between lanes on a busy arterial road. I felt unsafe the entire ride and observed them run a red light at a major intersection.",cats:{Safety:0.781,Complaint:0.124,Accident:0.071,Operation:0.019,Commendation:0.003,Fare:0.002},topLabel:"Safety",priority:"HIGH",action:"Dispatcher notified  -  Reckless driving report filed. Driver pulled for immediate review."},
   {id:2,text:"Driver was on a cell phone for the entire route between two downtown stops. He nearly sideswiped a cyclist at a signalized intersection.",cats:{Safety:0.712,Accident:0.163,Complaint:0.089,Operation:0.025,Fare:0.007,Commendation:0.004},topLabel:"Safety",priority:"HIGH",action:"Cell phone distraction report. Mandatory retraining on agency distracted driving policy."},
   {id:3,text:"The wheelchair lift was broken and the driver refused to assist. I had to wait over 45 minutes for the next bus in the rain.",cats:{Complaint:0.548,Safety:0.241,Operation:0.148,Fare:0.039,Accident:0.018,Commendation:0.006},topLabel:"Complaint",priority:"MED",action:"ADA compliance review. Maintenance order placed for lift repair."},
   {id:4,text:"Driver was incredibly professional and patient today. Helped an elderly passenger with their groceries and waited for a parent with a stroller. Outstanding service.",cats:{Commendation:0.891,Operation:0.063,Complaint:0.025,Safety:0.013,Fare:0.005,Accident:0.003},topLabel:"Commendation",priority:"LOW",action:"Positive feedback forwarded to supervisor. Commendation added to driver personnel file."},
   {id:5,text:"Bus collided with a parked vehicle on a residential street. The driver appeared to be looking at the dashboard before impact. Several passengers were aboard.",cats:{Accident:0.834,Safety:0.107,Complaint:0.041,Operation:0.012,Fare:0.004,Commendation:0.002},topLabel:"Accident",priority:"HIGH",action:"Incident report filed. Insurance claim initiated. Driver review and toxicology administered."},
   {id:6,text:"The fare machine was broken at a transit hub station and the driver waved everyone through without paying. This has occurred multiple times this week.",cats:{Fare:0.612,Operation:0.241,Complaint:0.109,Safety:0.025,Accident:0.008,Commendation:0.005},topLabel:"Fare",priority:"LOW",action:"Fare equipment maintenance ticket created. Revenue loss documented for audit report."},
   {id:7,text:"Bus driver slammed the brakes suddenly at a stop, throwing passengers forward. An elderly passenger fell and may have been injured.",cats:{Safety:0.689,Accident:0.218,Complaint:0.067,Operation:0.019,Commendation:0.004,Fare:0.003},topLabel:"Safety",priority:"HIGH",action:"Sudden braking incident logged. Injury follow-up initiated. Driver behavior review scheduled."},
-  {id:8,text:"This crosstown bus route is consistently 15–20 minutes late during rush hour along the main corridor. The schedule is completely unreliable.",cats:{Operation:0.734,Complaint:0.189,Safety:0.042,Fare:0.021,Accident:0.009,Commendation:0.005},topLabel:"Operation",priority:"MED",action:"Schedule adherence review initiated. Signal timing adjustment requested from traffic authority."}
+  {id:8,text:"This crosstown bus route is consistently 15-20 minutes late during rush hour along the main corridor. The schedule is completely unreliable.",cats:{Operation:0.734,Complaint:0.189,Safety:0.042,Fare:0.021,Accident:0.009,Commendation:0.005},topLabel:"Operation",priority:"MED",action:"Schedule adherence review initiated. Signal timing adjustment requested from traffic authority."}
 ];
 
 const NLP_CATEGORIES=[
@@ -1683,39 +1642,39 @@ const NLP_CATEGORIES=[
 ];
 
 const NLP_ZONES=[
-  {zone:"Zone 8 — South District",count:2847},
-  {zone:"Zone 3 — Suburban West",count:2241},
-  {zone:"Zone 6 — Urban Core",count:1938},
-  {zone:"Zone 2 — Suburban East",count:1712},
-  {zone:"Zone 7 — East District",count:1584},
-  {zone:"Zone 4 — Metro County",count:1421},
-  {zone:"Zone 1 — Downtown",count:1198},
-  {zone:"Zone 5 — Regional North",count:1087}
+  {zone:"Zone 8  -  South District",count:2847},
+  {zone:"Zone 3  -  Suburban West",count:2241},
+  {zone:"Zone 6  -  Urban Core",count:1938},
+  {zone:"Zone 2  -  Suburban East",count:1712},
+  {zone:"Zone 7  -  East District",count:1584},
+  {zone:"Zone 4  -  Metro County",count:1421},
+  {zone:"Zone 1  -  Downtown",count:1198},
+  {zone:"Zone 5  -  Regional North",count:1087}
 ];
 
 const NLP_FLAGGED=[
-  {case:"ST-DEMO-0412",zone:"Zone 8 — South District",text:"Operator ran stop sign at full speed, nearly striking a pedestrian in the crosswalk",label:"Safety",conf:0.89,action:"Supervisor dispatched"},
-  {case:"ST-DEMO-0847",zone:"Zone 2 — Suburban East",text:"Bus collided with a parked vehicle on a commercial road, driver appeared distracted before impact",label:"Accident",conf:0.92,action:"Incident report filed"},
-  {case:"ST-DEMO-1203",zone:"Zone 6 — Urban Core",text:"Driver appeared visibly impaired — slurred speech and weaving between lanes on a major boulevard",label:"Safety",conf:0.94,action:"Driver suspended pending review"},
-  {case:"ST-DEMO-1556",zone:"Zone 4 — Metro County",text:"Wheelchair ramp failed to deploy at unspecified stop — driver refused manual override, left passenger behind",label:"Safety",conf:0.81,action:"ADA compliance review"},
-  {case:"ST-DEMO-1891",zone:"Zone 3 — Suburban West",text:"Driver on phone entire route, ran red light at a busy intersection — nearly struck by a delivery vehicle",label:"Safety",conf:0.88,action:"Distracted driving report"}
+  {case:"ST-DEMO-0412",zone:"Zone 8  -  South District",text:"Operator ran stop sign at full speed, nearly striking a pedestrian in the crosswalk",label:"Safety",conf:0.89,action:"Supervisor dispatched"},
+  {case:"ST-DEMO-0847",zone:"Zone 2  -  Suburban East",text:"Bus collided with a parked vehicle on a commercial road, driver appeared distracted before impact",label:"Accident",conf:0.92,action:"Incident report filed"},
+  {case:"ST-DEMO-1203",zone:"Zone 6  -  Urban Core",text:"Driver appeared visibly impaired  -  slurred speech and weaving between lanes on a major boulevard",label:"Safety",conf:0.94,action:"Driver suspended pending review"},
+  {case:"ST-DEMO-1556",zone:"Zone 4  -  Metro County",text:"Wheelchair ramp failed to deploy at unspecified stop  -  driver refused manual override, left passenger behind",label:"Safety",conf:0.81,action:"ADA compliance review"},
+  {case:"ST-DEMO-1891",zone:"Zone 3  -  Suburban West",text:"Driver on phone entire route, ran red light at a busy intersection  -  nearly struck by a delivery vehicle",label:"Safety",conf:0.88,action:"Distracted driving report"}
 ];
 
 // Construction schedule data (Metro active projects)
 const CONSTRUCTION_DATA=[
-  {id:1,name:"Metro Highway Express Lanes",lat:39.0580,lng:-77.1560,impact:"HIGH",status:"ACTIVE",agency:"State Highway Authority",start:"2023-09-01",end:"2026-06-30",type:"Highway",desc:"Express lane construction — intermittent overnight closures",zone:"Montgomery MD"},
-  {id:2,name:"Regional Light Rail Extension",lat:38.9920,lng:-76.9800,impact:"HIGH",status:"ACTIVE",agency:"Regional Transit Authority",start:"2023-08-01",end:"2027-12-31",type:"Transit",desc:"Light rail construction across suburban zones — frequent signal disruptions",zone:"Prince George's MD"},
-  {id:3,name:"Metro Corridor Multimodal Upgrade",lat:38.8200,lng:-77.0620,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2024-01-15",end:"2025-09-30",type:"Road",desc:"Pedestrian safety improvements & signal upgrades — reduced lanes",zone:"Alexandria VA"},
-  {id:4,name:"Regional Beltway Managed Lanes",lat:38.9700,lng:-77.2200,impact:"HIGH",status:"ACTIVE",agency:"Joint State Transportation",start:"2022-12-01",end:"2025-12-31",type:"Highway",desc:"Managed lanes extension — frequent overnight closures both directions",zone:"Arlington VA"},
-  {id:5,name:"Northeast Metro Streetscape",lat:38.9070,lng:-76.9980,impact:"MED",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-02-01",end:"2025-06-30",type:"Road",desc:"Pedestrian improvements & water main replacement — single lane alternating",zone:"Ward 5 DC"},
-  {id:6,name:"East Corridor Streetcar Extension",lat:38.8990,lng:-76.9870,impact:"MED",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-03-15",end:"2025-12-31",type:"Transit",desc:"Streetcar track extension — impacts bus routes in zone",zone:"Ward 6 DC"},
-  {id:7,name:"South Bridge Full Deck Replacement",lat:38.8690,lng:-77.0350,impact:"HIGH",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-01-01",end:"2025-11-30",type:"Bridge",desc:"Full deck replacement — single lane alternating, significant delays expected",zone:"Ward 8 DC"},
-  {id:8,name:"Metro Bridge Approach Rehab",lat:38.7870,lng:-77.0140,impact:"MED",status:"PLANNED",agency:"State Highway Authority",start:"2025-03-01",end:"2026-09-30",type:"Bridge",desc:"Approach ramp rehabilitation — planned closures 2025",zone:"Prince George's MD"},
-  {id:9,name:"Suburban Arterial Widening",lat:38.8740,lng:-77.1180,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2023-11-01",end:"2025-08-31",type:"Highway",desc:"Lane additions & intersection improvements — active bus detours",zone:"Arlington VA"},
+  {id:1,name:"Metro Highway Express Lanes",lat:39.0580,lng:-77.1560,impact:"HIGH",status:"ACTIVE",agency:"State Highway Authority",start:"2023-09-01",end:"2026-06-30",type:"Highway",desc:"Express lane construction  -  intermittent overnight closures",zone:"Montgomery MD"},
+  {id:2,name:"Regional Light Rail Extension",lat:38.9920,lng:-76.9800,impact:"HIGH",status:"ACTIVE",agency:"Regional Transit Authority",start:"2023-08-01",end:"2027-12-31",type:"Transit",desc:"Light rail construction across suburban zones  -  frequent signal disruptions",zone:"Prince George's MD"},
+  {id:3,name:"Metro Corridor Multimodal Upgrade",lat:38.8200,lng:-77.0620,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2024-01-15",end:"2025-09-30",type:"Road",desc:"Pedestrian safety improvements & signal upgrades  -  reduced lanes",zone:"Alexandria VA"},
+  {id:4,name:"Regional Beltway Managed Lanes",lat:38.9700,lng:-77.2200,impact:"HIGH",status:"ACTIVE",agency:"Joint State Transportation",start:"2022-12-01",end:"2025-12-31",type:"Highway",desc:"Managed lanes extension  -  frequent overnight closures both directions",zone:"Arlington VA"},
+  {id:5,name:"Northeast Metro Streetscape",lat:38.9070,lng:-76.9980,impact:"MED",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-02-01",end:"2025-06-30",type:"Road",desc:"Pedestrian improvements & water main replacement  -  single lane alternating",zone:"Ward 5 DC"},
+  {id:6,name:"East Corridor Streetcar Extension",lat:38.8990,lng:-76.9870,impact:"MED",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-03-15",end:"2025-12-31",type:"Transit",desc:"Streetcar track extension  -  impacts bus routes in zone",zone:"Ward 6 DC"},
+  {id:7,name:"South Bridge Full Deck Replacement",lat:38.8690,lng:-77.0350,impact:"HIGH",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-01-01",end:"2025-11-30",type:"Bridge",desc:"Full deck replacement  -  single lane alternating, significant delays expected",zone:"Ward 8 DC"},
+  {id:8,name:"Metro Bridge Approach Rehab",lat:38.7870,lng:-77.0140,impact:"MED",status:"PLANNED",agency:"State Highway Authority",start:"2025-03-01",end:"2026-09-30",type:"Bridge",desc:"Approach ramp rehabilitation  -  planned closures 2025",zone:"Prince George's MD"},
+  {id:9,name:"Suburban Arterial Widening",lat:38.8740,lng:-77.1180,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2023-11-01",end:"2025-08-31",type:"Highway",desc:"Lane additions & intersection improvements  -  active bus detours",zone:"Arlington VA"},
   {id:10,name:"Northern Urban Repaving & Fiber",lat:38.9590,lng:-77.0270,impact:"LOW",status:"ACTIVE",agency:"Metro Transportation Dept",start:"2024-04-01",end:"2025-04-30",type:"Utility/Road",desc:"Fiber conduit installation + full pavement restoration",zone:"Ward 4 DC"},
-  {id:11,name:"Metro Rail Extension Phase 2",lat:38.9636,lng:-77.3719,impact:"HIGH",status:"ACTIVE",agency:"Joint State Transportation",start:"2022-06-01",end:"2025-11-30",type:"Transit/Highway",desc:"Metro rail extension — active construction near transit interchange, active bus route detours",zone:"Fairfax County VA"},
-  {id:12,name:"Urban Expressway Transform",lat:38.8700,lng:-77.2800,impact:"HIGH",status:"ACTIVE",agency:"State Transportation Dept",start:"2022-04-01",end:"2025-12-31",type:"Highway",desc:"Urban expressway express lane conversion — bus routes diverted, intermittent overnight closures",zone:"Fairfax County VA"},
-  {id:13,name:"Suburban Junction Multimodal Improvements",lat:38.9176,lng:-77.2310,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2024-01-01",end:"2025-12-31",type:"Road",desc:"Pedestrian safety & signal upgrades at suburban transit hub — affected routes with reduced lane widths",zone:"Fairfax County VA"}
+  {id:11,name:"Metro Rail Extension Phase 2",lat:38.9636,lng:-77.3719,impact:"HIGH",status:"ACTIVE",agency:"Joint State Transportation",start:"2022-06-01",end:"2025-11-30",type:"Transit/Highway",desc:"Metro rail extension  -  active construction near transit interchange, active bus route detours",zone:"Fairfax County VA"},
+  {id:12,name:"Urban Expressway Transform",lat:38.8700,lng:-77.2800,impact:"HIGH",status:"ACTIVE",agency:"State Transportation Dept",start:"2022-04-01",end:"2025-12-31",type:"Highway",desc:"Urban expressway express lane conversion  -  bus routes diverted, intermittent overnight closures",zone:"Fairfax County VA"},
+  {id:13,name:"Suburban Junction Multimodal Improvements",lat:38.9176,lng:-77.2310,impact:"MED",status:"ACTIVE",agency:"State Transportation Dept",start:"2024-01-01",end:"2025-12-31",type:"Road",desc:"Pedestrian safety & signal upgrades at suburban transit hub  -  affected routes with reduced lane widths",zone:"Fairfax County VA"}
 ];
 
 // Zone GeoJSON boundaries
@@ -1728,17 +1687,17 @@ const STUDY_BOUNDS={sw:[38.58,-77.58],ne:[39.38,-76.48]};
 
 // ── Street-level behavior corridors (bus route hotspots per research) ──
 const BEHAVIOR_CORRIDORS=[
-  // ZONE 1 — Late Response (primary north-south corridor is the #1 hotspot per research)
+  // ZONE 1  -  Late Response (primary north-south corridor is the #1 hotspot per research)
   {id:"w1_16th",name:"Urban Corridor N-1",zone:"Ward 1 DC",behavior:"late_response",risk:"HIGH",weight:5,
    coords:[[38.920,-77.037],[38.927,-77.037],[38.934,-77.037],[38.942,-77.037]],
-   routes:["R1","R2","R4","R9"],detail:"Highest Late Response concentration — school zones and dense pedestrian crossings"},
+   routes:["R1","R2","R4","R9"],detail:"Highest Late Response concentration  -  school zones and dense pedestrian crossings"},
   {id:"w1_georgia",name:"Urban Corridor N-2",zone:"Ward 1 DC",behavior:"late_response",risk:"MED",weight:4,
    coords:[[38.917,-77.028],[38.924,-77.026],[38.930,-77.024]],
    routes:["R70","R79"],detail:"Late response events near busy transit stops along northern urban corridor"},
   {id:"w1_columbia",name:"Urban Corridor N-3",zone:"Ward 1 DC",behavior:"failed_to_keep_an_out",risk:"MED",weight:3,
    coords:[[38.921,-77.040],[38.921,-77.035],[38.921,-77.030],[38.921,-77.023]],
    routes:["R42","R43"],detail:"Failed-to-keep-out at intersections on cross-town corridor"},
-  // ZONE 2 — Speed Violation + Driver Unbelted
+  // ZONE 2  -  Speed Violation + Driver Unbelted
   {id:"w2_penn",name:"Central Corridor W-1",zone:"Ward 2 DC",behavior:"posted_speed_violation",risk:"HIGH",weight:5,
    coords:[[38.895,-77.048],[38.895,-77.040],[38.895,-77.030],[38.895,-77.018]],
    routes:["R32","R36","R6"],detail:"Speed violations on primary downtown arterial"},
@@ -1748,17 +1707,17 @@ const BEHAVIOR_CORRIDORS=[
   {id:"w2_mst",name:"Central Corridor W-3",zone:"Ward 2 DC",behavior:"posted_speed_violation",risk:"MED",weight:3,
    coords:[[38.904,-77.065],[38.905,-77.055],[38.905,-77.045],[38.905,-77.035]],
    routes:["R5","R31","R33"],detail:"Mixed unbelted and failed-to-keep-out events on commercial corridor"},
-  // ZONE 6 — Posted Speed Violation (HIGHEST in region) + Food & Drink
+  // ZONE 6  -  Posted Speed Violation (HIGHEST in region) + Food & Drink
   {id:"w6_hst",name:"East Corridor E-1",zone:"Ward 6 DC",behavior:"posted_speed_violation",risk:"HIGH",weight:6,
    coords:[[38.899,-77.005],[38.897,-76.995],[38.895,-76.985],[38.893,-76.975]],
    routes:["R2","R8","R8b"],detail:"High pedestrian/cyclist conflict zone on east-west arterial"},
   {id:"w6_11th",name:"East Corridor E-2",zone:"Ward 6 DC",behavior:"posted_speed_violation",risk:"HIGH",weight:5,
    coords:[[38.878,-77.009],[38.872,-77.009],[38.866,-77.009],[38.861,-77.009]],
-   routes:["R8","R4","R2"],detail:"Speed violation hotspot — 11th highest risk segment in study"},
+   routes:["R8","R4","R2"],detail:"Speed violation hotspot  -  11th highest risk segment in study"},
   {id:"w6_food",name:"East Corridor E-3",zone:"Ward 6 DC",behavior:"food_and_drink",risk:"MED",weight:4,
    coords:[[38.900,-76.971],[38.897,-76.966],[38.894,-76.960]],
    routes:["R2","R8"],detail:"Boundary zone incidents on eastern approach corridor"},
-  // ZONE 7 — Pedestrian/Cyclist
+  // ZONE 7  -  Pedestrian/Cyclist
   {id:"w7_ecap",name:"East Corridor E-4",zone:"Ward 7 DC",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.892,-76.975],[38.892,-76.962],[38.892,-76.951],[38.892,-76.942]],
    routes:["R96","R97","R98"],detail:"Late response and pedestrian risk on primary east-west route"},
@@ -1768,112 +1727,112 @@ const BEHAVIOR_CORRIDORS=[
   {id:"w7_minn",name:"East Corridor E-6",zone:"Ward 7 DC",behavior:"late_response",risk:"MED",weight:3,
    coords:[[38.895,-76.952],[38.900,-76.950],[38.907,-76.947],[38.913,-76.945]],
    routes:["R2","R4","R5"],detail:"Speed and pedestrian risk on cross-district connector"},
-  // ZONE 8 — Pedestrian/Cyclist + Speed (HIGHEST COMPOSITE RISK)
+  // ZONE 8  -  Pedestrian/Cyclist + Speed (HIGHEST COMPOSITE RISK)
   {id:"w8_mlk",name:"South Corridor S-1",zone:"Ward 8 DC",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:6,
    coords:[[38.847,-76.997],[38.853,-76.996],[38.860,-76.996],[38.866,-76.995]],
-   routes:["R2","R4","R5","R6"],detail:"Highest composite risk corridor — pedestrian and speed violations"},
+   routes:["R2","R4","R5","R6"],detail:"Highest composite risk corridor  -  pedestrian and speed violations"},
   {id:"w8_alabama",name:"South Corridor S-2",zone:"Ward 8 DC",behavior:"posted_speed_violation",risk:"HIGH",weight:5,
    coords:[[38.848,-76.993],[38.846,-76.984],[38.844,-76.974],[38.843,-76.965]],
    routes:["R2","R3","R4"],detail:"Driver unbelted and failed-to-keep-out on southern arterial"},
   {id:"w8_branch",name:"South Corridor S-3",zone:"Ward 8 DC",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.843,-76.984],[38.840,-76.975],[38.836,-76.965],[38.832,-76.956]],
    routes:["R7","R8","R9"],detail:"High combined risk on southern boundary corridor"},
-  // ZONE 3 — Late Response + Driver Unbelted
+  // ZONE 3  -  Late Response + Driver Unbelted
   {id:"w3_wisc",name:"West Corridor W-1",zone:"Ward 3 DC",behavior:"late_response",risk:"MED",weight:4,
    coords:[[38.941,-77.072],[38.950,-77.079],[38.958,-77.085],[38.965,-77.088]],
    routes:["R31","R33","R36"],detail:"Speed violations on uptown commercial corridor"},
   {id:"w3_conn",name:"West Corridor W-2",zone:"Ward 3 DC",behavior:"driver_unbelted_roadway",risk:"MED",weight:3,
    coords:[[38.942,-77.065],[38.950,-77.068],[38.958,-77.073],[38.966,-77.077]],
    routes:["L1","L2","L4"],detail:"Speed and unbelted events on suburban-urban transition corridor"},
-  // ZONE 4 — Late Response + Driver Unbelted
+  // ZONE 4  -  Late Response + Driver Unbelted
   {id:"w4_georgia",name:"North Corridor N-4",zone:"Ward 4 DC",behavior:"late_response",risk:"HIGH",weight:5,
    coords:[[38.959,-77.022],[38.966,-77.022],[38.973,-77.021],[38.981,-77.019]],
    routes:["R70","R79","P18"],detail:"Speed and pedestrian risk on northern urban arterial"},
   {id:"w4_16th",name:"North Corridor N-5",zone:"Ward 4 DC",behavior:"late_response",risk:"HIGH",weight:5,
    coords:[[38.958,-77.037],[38.965,-77.037],[38.973,-77.037],[38.981,-77.037]],
    routes:["R2","R4","R9"],detail:"Late response pattern on northern extension of primary corridor"},
-  // ZONE 5 — Pedestrian + Food & Drink
+  // ZONE 5  -  Pedestrian + Food & Drink
   {id:"w5_nyave",name:"Northeast Corridor NE-1",zone:"Ward 5 DC",behavior:"pedestrian_bicyclist",risk:"MED",weight:4,
    coords:[[38.906,-77.003],[38.905,-76.993],[38.904,-76.983],[38.903,-76.973]],
    routes:["R2","R8","R3"],detail:"Pedestrian and speed risk on northeast radial"},
   {id:"w5_rhode",name:"Northeast Corridor NE-2",zone:"Ward 5 DC",behavior:"food_and_drink",risk:"MED",weight:3,
    coords:[[38.924,-77.001],[38.929,-76.994],[38.934,-76.986],[38.938,-76.978]],
    routes:["G8","G9","R80"],detail:"Driver unbelted on northeast suburban connector"},
-  // ARLINGTON — Driver Unbelted + Pedestrian
+  // ARLINGTON  -  Driver Unbelted + Pedestrian
   {id:"arl_pike",name:"Suburban Corridor ARL-1",zone:"Arlington VA",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:6,
    coords:[[38.862,-77.094],[38.859,-77.110],[38.856,-77.128],[38.853,-77.146],[38.851,-77.160]],
-   routes:["R16A","R16C","R16E","R16Y"],detail:"Highest driver unbelted density in suburban zone — long commute route with few stops"},
+   routes:["R16A","R16C","R16E","R16Y"],detail:"Highest driver unbelted density in suburban zone  -  long commute route with few stops"},
   {id:"arl_lee",name:"Suburban Corridor ARL-2",zone:"Arlington VA",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.882,-77.087],[38.884,-77.100],[38.886,-77.115],[38.887,-77.130]],
-   routes:["R4A","R4B"],detail:"Pedestrian risk on suburban highway — mixed commercial/residential with uncontrolled crossings"},
+   routes:["R4A","R4B"],detail:"Pedestrian risk on suburban highway  -  mixed commercial/residential with uncontrolled crossings"},
   {id:"arl_wash",name:"Suburban Corridor ARL-3",zone:"Arlington VA",behavior:"driver_unbelted_roadway",risk:"MED",weight:4,
    coords:[[38.867,-77.082],[38.866,-77.095],[38.865,-77.110],[38.865,-77.122]],
-   routes:["R10A","R10E"],detail:"Driver unbelted on suburban commuter route — high speed arterial"},
-  // ALEXANDRIA — Driver Unbelted (max coef 0.4286 = highest in region) + Pedestrian
+   routes:["R10A","R10E"],detail:"Driver unbelted on suburban commuter route  -  high speed arterial"},
+  // ALEXANDRIA  -  Driver Unbelted (max coef 0.4286 = highest in region) + Pedestrian
   {id:"alx_king",name:"Suburban Corridor ALX-1",zone:"Alexandria VA",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:6,
    coords:[[38.805,-77.061],[38.804,-77.055],[38.803,-77.049],[38.802,-77.043],[38.803,-77.036]],
-   routes:["R10A","R10E","R10B"],detail:"Max driver unbelted coef in entire region (0.429) — suburban transit corridor"},
+   routes:["R10A","R10E","R10B"],detail:"Max driver unbelted coef in entire region (0.429)  -  suburban transit corridor"},
   {id:"alx_mtvernon",name:"Suburban Corridor ALX-2",zone:"Alexandria VA",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.820,-77.060],[38.815,-77.059],[38.810,-77.058],[38.805,-77.057]],
-   routes:["RAT2","RDASH"],detail:"Pedestrian/cyclist risk on suburban residential corridor — dense housing, bike lane conflicts"},
+   routes:["RAT2","RDASH"],detail:"Pedestrian/cyclist risk on suburban residential corridor  -  dense housing, bike lane conflicts"},
   {id:"alx_route1",name:"Suburban Corridor ALX-3",zone:"Alexandria VA",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:5,
    coords:[[38.818,-77.063],[38.810,-77.059],[38.802,-77.054],[38.794,-77.051]],
-   routes:["RREX","R9A"],detail:"Driver unbelted on high-speed arterial — long signal spacing"},
-  // MONTGOMERY — Failed to Keep Out + Driver Unbelted
+   routes:["RREX","R9A"],detail:"Driver unbelted on high-speed arterial  -  long signal spacing"},
+  // MONTGOMERY  -  Failed to Keep Out + Driver Unbelted
   {id:"mon_georgia",name:"Suburban Corridor MON-1",zone:"Montgomery MD",behavior:"failed_to_keep_an_out",risk:"HIGH",weight:5,
    coords:[[39.023,-77.019],[39.038,-77.029],[39.053,-77.039],[39.070,-77.055],[39.088,-77.072]],
-   routes:["RJ2","RJ3","RQ4"],detail:"Failed-to-keep-out on northern arterial — complex intersections at suburban transit hubs"},
+   routes:["RJ2","RJ3","RQ4"],detail:"Failed-to-keep-out on northern arterial  -  complex intersections at suburban transit hubs"},
   {id:"mon_colesville",name:"Suburban Corridor MON-2",zone:"Montgomery MD",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:5,
    coords:[[39.010,-77.019],[39.022,-77.016],[39.035,-77.013],[39.050,-77.010]],
-   routes:["RZ2","RZ6","RZ8","RZ11"],detail:"Driver unbelted on express routes — limited stops encourage belt removal"},
+   routes:["RZ2","RZ6","RZ8","RZ11"],detail:"Driver unbelted on express routes  -  limited stops encourage belt removal"},
   {id:"mon_veirs",name:"Suburban Corridor MON-3",zone:"Montgomery MD",behavior:"failed_to_keep_an_out",risk:"MED",weight:4,
    coords:[[39.033,-77.115],[39.040,-77.103],[39.048,-77.090],[39.055,-77.078]],
-   routes:["RC2","RC4"],detail:"Failed-to-keep-out at busy suburban intersections — frequent turning conflicts"},
+   routes:["RC2","RC4"],detail:"Failed-to-keep-out at busy suburban intersections  -  frequent turning conflicts"},
   {id:"mon_univ",name:"Suburban Corridor MON-4",zone:"Montgomery MD",behavior:"food_and_drink",risk:"MED",weight:3,
    coords:[[39.013,-77.100],[39.012,-77.080],[39.012,-77.063],[39.012,-77.045],[39.012,-76.998]],
    routes:["RF4","RF6"],detail:"Food & drink distraction on long east-west suburban segment"},
-  // PRINCE GEORGE'S — Pedestrian + Food & Drink + Failed-to-Keep-Out
+  // PRINCE GEORGE'S  -  Pedestrian + Food & Drink + Failed-to-Keep-Out
   {id:"pg_branch",name:"Suburban Corridor PG-1",zone:"Prince George's MD",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:5,
    coords:[[38.843,-76.958],[38.831,-76.948],[38.820,-76.938],[38.810,-76.930]],
-   routes:["RA12","RA13"],detail:"Driver unbelted on suburban arterial — long route to transit terminal"},
+   routes:["RA12","RA13"],detail:"Driver unbelted on suburban arterial  -  long route to transit terminal"},
   {id:"pg_marlboro",name:"Suburban Corridor PG-2",zone:"Prince George's MD",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.855,-76.887],[38.848,-76.900],[38.841,-76.914],[38.836,-76.928]],
-   routes:["RT18"],detail:"Pedestrian risk on commercial corridor — many driveway crossings"},
+   routes:["RT18"],detail:"Pedestrian risk on commercial corridor  -  many driveway crossings"},
   {id:"pg_central",name:"Suburban Corridor PG-3",zone:"Prince George's MD",behavior:"food_and_drink",risk:"MED",weight:4,
    coords:[[38.876,-76.871],[38.877,-76.888],[38.877,-76.908],[38.877,-76.928]],
    routes:["RC22","RC28"],detail:"Food & drink on suburban commuter route to transit hub"},
   {id:"pg_newhamshire",name:"Suburban Corridor PG-4",zone:"Prince George's MD",behavior:"failed_to_keep_an_out",risk:"MED",weight:4,
    coords:[[38.985,-76.988],[39.001,-76.980],[39.012,-76.975],[39.025,-76.970]],
    routes:["RK6","RK9"],detail:"Failed-to-keep-out at multi-lane intersections on northern approach"},
-  // FAIRFAX — Driver Unbelted (2nd highest in region) + Pedestrian + Failed-to-Keep-Out
+  // FAIRFAX  -  Driver Unbelted (2nd highest in region) + Pedestrian + Failed-to-Keep-Out
   {id:"fx_colpike",name:"Suburban Corridor FX-1",zone:"Fairfax County VA",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:6,
    coords:[[38.851,-77.163],[38.849,-77.196],[38.847,-77.230],[38.845,-77.265]],
-   routes:["R16A","R16C","R16Y"],detail:"Driver unbelted on extended suburban arterial — long commuter runs through outlying zones"},
+   routes:["R16A","R16C","R16Y"],detail:"Driver unbelted on extended suburban arterial  -  long commuter runs through outlying zones"},
   {id:"fx_route7",name:"Suburban Corridor FX-2",zone:"Fairfax County VA",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.903,-77.155],[38.910,-77.190],[38.920,-77.230],[38.930,-77.267]],
-   routes:["R28A","R28F","R28G"],detail:"Pedestrian/cyclist risk along suburban highway — density transitions to suburban, many uncontrolled crossings"},
+   routes:["R28A","R28F","R28G"],detail:"Pedestrian/cyclist risk along suburban highway  -  density transitions to suburban, many uncontrolled crossings"},
   {id:"fx_dulles",name:"Suburban Corridor FX-3",zone:"Fairfax County VA",behavior:"driver_unbelted_roadway",risk:"HIGH",weight:6,
    coords:[[38.950,-77.242],[38.958,-77.310],[38.966,-77.358],[38.970,-77.390]],
-   routes:["R505","R551","R552"],detail:"Driver unbelted on express corridor — express routes with few stops; operators belt up late or not at all"},
+   routes:["R505","R551","R552"],detail:"Driver unbelted on express corridor  -  express routes with few stops; operators belt up late or not at all"},
   {id:"fx_route29",name:"Suburban Corridor FX-4",zone:"Fairfax County VA",behavior:"failed_to_keep_an_out",risk:"HIGH",weight:5,
    coords:[[38.886,-77.155],[38.872,-77.195],[38.858,-77.240],[38.851,-77.282],[38.844,-77.310]],
    routes:["R29K","R29N"],detail:"Failed-to-keep-out at suburban multi-lane intersections on outer arterial"},
   {id:"fx_route50",name:"Suburban Corridor FX-5",zone:"Fairfax County VA",behavior:"driver_unbelted_roadway",risk:"MED",weight:4,
    coords:[[38.871,-77.132],[38.870,-77.165],[38.869,-77.198],[38.869,-77.232],[38.866,-77.268]],
-   routes:["R4A","R4B"],detail:"Driver unbelted on suburban arterial — long route with few stops between zones"},
+   routes:["R4A","R4B"],detail:"Driver unbelted on suburban arterial  -  long route with few stops between zones"},
   {id:"fx_route1s",name:"Suburban Corridor FX-6",zone:"Fairfax County VA",behavior:"pedestrian_bicyclist",risk:"HIGH",weight:5,
    coords:[[38.785,-77.054],[38.768,-77.050],[38.750,-77.046],[38.730,-77.040]],
-   routes:["RREX","R9A","R9S"],detail:"Pedestrian/cyclist risk on southern suburban highway — high foot traffic at bus stops with no protected pedestrian infra"},
+   routes:["RREX","R9A","R9S"],detail:"Pedestrian/cyclist risk on southern suburban highway  -  high foot traffic at bus stops with no protected pedestrian infra"},
   {id:"fx_tysons",name:"Suburban Corridor FX-7",zone:"Fairfax County VA",behavior:"failed_to_keep_an_out",risk:"MED",weight:4,
    coords:[[38.919,-77.220],[38.921,-77.230],[38.923,-77.240],[38.920,-77.250]],
-   routes:["R28A","R28F","RCUE"],detail:"Failed-to-keep-out at suburban transit hub — complex interchange of multiple arterials"},
+   routes:["R28A","R28F","RCUE"],detail:"Failed-to-keep-out at suburban transit hub  -  complex interchange of multiple arterials"},
   {id:"fx_reston",name:"Suburban Corridor FX-8",zone:"Fairfax County VA",behavior:"food_and_drink",risk:"MED",weight:3,
    coords:[[38.958,-77.352],[38.960,-77.358],[38.963,-77.364],[38.966,-77.370]],
-   routes:["R551","R552"],detail:"Food & drink distraction near suburban town center — long layover periods between peak service"}
+   routes:["R551","R552"],detail:"Food & drink distraction near suburban town center  -  long layover periods between peak service"}
 ];
 
 // ═══════════════════════════════════════════════════════════════════════
-// AADT DATA  (Annual Average Daily Traffic — calibrated to MWCOG/VDOT/SHA counts)
+// AADT DATA  (Annual Average Daily Traffic  -  calibrated to MWCOG/VDOT/SHA counts)
 // Source: MWCOG Regional Traffic Counts Annual (gis.mwcog.org) · VDOT 2024 · MD SHA
 // Values represent synthetic proxies calibrated to published regional traffic ranges.
 // ═══════════════════════════════════════════════════════════════════════
@@ -1881,12 +1840,12 @@ const BEHAVIOR_CORRIDORS=[
 // Source: DC DDOT / DCGIS 2023 Traffic Volume (live API)
 // https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_TrafficVolume_WebMercator/MapServer/4
 function aadtColor(v){
-  if(v>=80000)return"#C1272D";  // red — very high
+  if(v>=80000)return"#C1272D";  // red  -  very high
   if(v>=50000)return"#F06030";  // orange
   if(v>=30000)return"#F59E0B";  // amber
   if(v>=15000)return"#22C55E";  // green
   if(v>=5000) return"#3B82F6";  // blue
-  return"#8B96B0";               // gray — local/residential
+  return"#8B96B0";               // gray  -  local/residential
 }
 function aadtWeight(v){
   if(v>=80000)return 7;
@@ -1898,10 +1857,10 @@ function aadtWeight(v){
 }
 function aadtLabel(v){
   if(v>=80000)return"VERY HIGH (>80K VPD)";
-  if(v>=50000)return"HIGH (50–80K VPD)";
-  if(v>=30000)return"MOD-HIGH (30–50K VPD)";
-  if(v>=15000)return"MODERATE (15–30K VPD)";
-  if(v>=5000) return"LOW (5–15K VPD)";
+  if(v>=50000)return"HIGH (50-80K VPD)";
+  if(v>=30000)return"MOD-HIGH (30-50K VPD)";
+  if(v>=15000)return"MODERATE (15-30K VPD)";
+  if(v>=5000) return"LOW (5-15K VPD)";
   return"LOCAL (<5K VPD)";
 }
 
@@ -1941,8 +1900,8 @@ const ARCH_DETAILS={
   ingest:{title:"Data Ingestion",color:"#C4BEB5",icon:"📥",specs:[
     ["Sources","4 raw data streams unified into a single PostgreSQL schema"],
     ["Safety records","NTD-reportable collision data via peer-reviewed study (Guo et al., TRR 2026)"],
-    ["Telemetry","500K+ synthetic bus video event records calibrated to Lytx DriveCam distributions"],
-    ["Weather","Open-Meteo API — real-time precipitation, temperature, wind speed per zone"],
+    ["Telemetry","500K+ synthetic bus video event records calibrated to published telematics literature distributions"],
+    ["Weather","Open-Meteo API  -  real-time precipitation, temperature, wind speed per zone"],
     ["Traffic","Annual Average Daily Traffic (AADT) from state transportation departments"],
     ["Output format","CSV + GeoJSON + API JSON → unified timestamped event records"]
   ]},
@@ -1958,52 +1917,52 @@ const ARCH_DETAILS={
     ["Full name","AutoRegressive Integrated Moving Average with Exogenous Input"],
     ["Specification","3 AR lags · 0 differencing · 3 MA lags"],
     ["Exogenous variable","Daily aggregate bus video event volume"],
-    ["Key finding","β = 0.08 (p < 0.01) — video events are a statistically significant leading indicator of collisions"],
-    ["AIC","4,027.1 (vs. baseline 4,037.8 — improvement of −10.8)"],
+    ["Key finding","β = 0.08 (p < 0.01)  -  video events are a statistically significant leading indicator of collisions"],
+    ["AIC","4,030.2 (vs. baseline 4,037.8  -  improvement of -7.6)"],
     ["Observations","1,461 daily observations across the 4-year study period"],
-    ["Role","Temporal forecasting — predicts when collision risk will spike, enabling proactive dispatch"]
+    ["Role","Temporal forecasting  -  predicts when collision risk will spike, enabling proactive dispatch"]
   ]},
   gwr:{title:"Geographically Weighted Regression",color:"#7876C8",icon:"🗺️",specs:[
-    ["Kernel type","Adaptive exponential — 65 optimal neighbors"],
+    ["Kernel type","Adaptive exponential  -  65 optimal neighbors"],
     ["Spatial units","1,609 U.S. Census Block Groups"],
-    ["Mean local R²","0.529 vs. OLS baseline 0.351 — +51% improvement in spatial predictive accuracy"],
+    ["Mean local R²","0.529 vs. OLS baseline 0.351  -  +51% improvement in spatial predictive accuracy"],
     ["AICc","3,579.9 vs. OLS baseline 3,950.5"],
     ["Behaviors modeled","7 operator behavior categories, each with a location-specific coefficient per CBG"],
     ["Key insight","Same behavior carries different collision risk depending on local road design and land use"],
-    ["Role","Spatial risk targeting — identifies where each behavior most strongly predicts collision"]
+    ["Role","Spatial risk targeting  -  identifies where each behavior most strongly predicts collision"]
   ]},
   rf:{title:"Random Forest Classifier",color:"#7876C8",icon:"🌲",specs:[
     ["Trees","100 decision trees (ensemble)"],
-    ["Accuracy","78.3% — exceeds the 75% target threshold"],
+    ["Accuracy","78.3%  -  exceeds the 75% target threshold"],
     ["Precision","0.81 on HIGH-risk zone classification"],
     ["Recall","0.75"],
     ["F1 Score","0.78"],
-    ["OOB error","21% out-of-bag cross-validation error"],
+    // HIDDEN: ["OOB error","21% out-of-bag cross-validation error"],
     ["Role","Non-linear risk classification; feature importance ranking; ensemble input to Risk Scoring Engine"]
   ]},
   scoring:{title:"Risk Scoring Engine",color:"#5A9F87",icon:"⚡",specs:[
-    ["Output","Composite risk index 0–1 normalized per Census Block Group"],
-    ["Inputs","GWR spatial coefficients + ARIMAX temporal forecast + XGBoost classification (F1=0.76)"],
+    ["Output","Composite risk index 0-1 normalized per Census Block Group"],
+    ["Inputs","GWR spatial coefficients + ARIMAX temporal forecast"],
     ["Risk tiers","HIGH ≥ 0.80 · MED-HIGH ≥ 0.65 · MODERATE ≥ 0.50 · LOW < 0.50"],
-    ["Update frequency","Daily — re-scores on each new telemetry ingestion cycle"],
+    ["Update frequency","Daily  -  re-scores on each new telemetry ingestion cycle"],
     ["Coverage","13 transit zones across the major metro district"],
-    ["Role","Central aggregation layer — fuses temporal, spatial, and behavioral signals into a single risk score"]
+    ["Role","Central aggregation layer  -  fuses temporal, spatial, and behavioral signals into a single risk score"]
   ]},
   spatial:{title:"Spatial Visualization",color:"#5A9F87",icon:"🗺️",specs:[
-    ["Platform","Google Maps JavaScript API — libraries: visualization, marker"],
+    ["Platform","Google Maps JavaScript API  -  libraries: visualization, marker"],
     ["Layers","Risk zones (choropleth) · Street corridors · KDE heatmap · GWR behavior heatmap · Weather · Construction"],
     ["Interactivity","Click zone for behavior profile · behavior card → GWR heatmap · zoom-responsive radius"],
     ["Zone data","13 transit zone GeoJSON polygons + 1,609 CBG risk scores"],
     ["Color scale","Red ≥ 0.80 · Amber ≥ 0.65 · Green ≥ 0.50 · Blue < 0.50"],
-    ["Role","Primary decision interface — spatial targeting for supervisor dispatch and training resources"]
+    ["Role","Primary decision interface  -  spatial targeting for supervisor dispatch and training resources"]
   ]},
   alerts:{title:"Alerts & Monitoring",color:"#C99050",icon:"🔔",specs:[
     ["Trigger logic","Threshold-based: HIGH when composite score ≥ 0.80; MED when ≥ 0.65"],
-    ["Active alerts","7 in current simulation — 4 HIGH (immediate dispatch) · 3 MEDIUM (24h scheduled)"],
-    ["Top zone","Zone 8 — South District (composite risk = 1.000)"],
+    ["Active alerts","7 in current simulation  -  4 HIGH (immediate dispatch) · 3 MEDIUM (24h scheduled)"],
+    ["Top zone","Zone 8  -  South District (composite risk = 1.000)"],
     ["Action templates","Supervisor dispatch + operator retraining recommendation per severity tier"],
     ["Monitoring cadence","Daily re-evaluation on each updated telemetry ingestion"],
-    ["Role","Operational output — translates composite risk scores into actionable supervisor instructions"]
+    ["Role","Operational output  -  translates composite risk scores into actionable supervisor instructions"]
   ]}
 };
 
@@ -2090,9 +2049,9 @@ let colorMode="composite",activeBehaviorKey=null,activeBehaviorFilter=null;
 let mapViewMode="risk"; // "risk","dist","both"
 let leafletMap=null; // kept for compatibility checks
 
-// Google Maps callback — called when API loads
+// Google Maps callback  -  called when API loads
 function onGMapsReady(){
-  // API is loaded — auto-init if spatial tab is already active
+  // API is loaded  -  auto-init if spatial tab is already active
   if(document.getElementById("tab-spatial")?.classList.contains("active")){
     setTimeout(initGoogleMap, 50);
   }
@@ -2120,7 +2079,7 @@ function setMapView(mode){
   corridorPolylines.forEach(p=>p.setMap((showRisk&&showCorridors)?googleMap:null));
   constMarkers.forEach(m=>m.setMap((showRisk&&showConst)?googleMap:null));
   aadtPolylines.forEach(p=>p.setMap(showAadt?googleMap:null));
-  // Distribution layers — use setMap (Markers/Polylines use setMap, Polygons use setVisible)
+  // Distribution layers  -  use setMap (Markers/Polylines use setMap, Polygons use setVisible)
   if(collisionDots)collisionDots.forEach(m=>m.setMap(showData?googleMap:null));
   if(videoDots)videoDots.forEach(m=>m.setMap(showData?googleMap:null));
   if(studyOutline)studyOutline.setMap((showData||mode==="both")?googleMap:null);
@@ -2225,7 +2184,7 @@ function _createGoogleMap(mapDiv){
   updateZoneDetail(ZONE_DATA[0]);
   initBehaviorChart(ZONE_DATA[0].zone);
   fetchWeather();
-  // Zoom listener — updates GWR heatmap radius for level-of-detail at any zoom
+  // Zoom listener  -  updates GWR heatmap radius for level-of-detail at any zoom
   googleMap.addListener("zoom_changed",()=>{
     if(gwrHeatmapLayer){
       const r=gwrRadiusForZoom(googleMap.getZoom());
@@ -2289,7 +2248,7 @@ function buildGMChoropleth(){
     const infoWin=new google.maps.InfoWindow();
     polygon.addListener("mouseover",function(e){
       const c=riskColor(z.risk);
-      infoWin.setContent(`<div class="lf-tip"><b>${zName}</b><br>Risk: <b style="color:${c}">${(z.risk*100).toFixed(0)}% — ${riskLabel(z.risk)}</b><br>Block Groups: ${Object.values(z.behaviors)[0].bg_count}</div>`);
+      infoWin.setContent(`<div class="lf-tip"><b>${zName}</b><br>Risk: <b style="color:${c}">${(z.risk*100).toFixed(0)}%  -  ${riskLabel(z.risk)}</b><br>Block Groups: ${Object.values(z.behaviors)[0].bg_count}</div>`);
       infoWin.setPosition(e.latLng);
       infoWin.open(googleMap);
     });
@@ -2493,7 +2452,7 @@ function seededRng(seed){
 }
 
 function buildCollisionDots(){
-  // ~500 synthetic safety incident points — denser in high-risk zones
+  // ~500 synthetic safety incident points  -  denser in high-risk zones
   const pts=[];
   const rng=seededRng(42);
   ZONE_DATA.forEach(z=>{
@@ -2631,7 +2590,7 @@ function buildGWRHeatmap(behaviorKey){
     const nSig=Math.round(nTotal*pctSig);   // significant BGs
     const nNonSig=nTotal-nSig;
 
-    // Generate significant block groups — higher weight, tighter cluster at centroid
+    // Generate significant block groups  -  higher weight, tighter cluster at centroid
     for(let i=0;i<nSig;i++){
       const g1=gaussRandom(rng),g2=gaussRandom(rng);
       const lat=c[0]+g1*sp.r*0.55;
@@ -2642,7 +2601,7 @@ function buildGWRHeatmap(behaviorKey){
       pts.push({location:new google.maps.LatLng(lat,lng),weight:w});
     }
 
-    // Non-significant BGs — much lower weight, spread wider (spatial leakage)
+    // Non-significant BGs  -  much lower weight, spread wider (spatial leakage)
     for(let i=0;i<nNonSig;i++){
       const g1=gaussRandom(rng),g2=gaussRandom(rng);
       const lat=c[0]+g1*sp.r*0.85;
@@ -2704,7 +2663,7 @@ function updateGWRLegend(behaviorKey,minCoef,maxCoef,zones){
 
   // Title
   document.getElementById("gwr-legend-title").innerHTML=
-    `GWR COEFFICIENT — <span style="color:${color};font-weight:700">${bName.toUpperCase()}</span>`;
+    `GWR COEFFICIENT  -  <span style="color:${color};font-weight:700">${bName.toUpperCase()}</span>`;
 
   // 5 gradient tick marks
   const steps=5;
@@ -2737,7 +2696,7 @@ function updateGWRLegend(behaviorKey,minCoef,maxCoef,zones){
 // ── Weather ──────────────────────────────────────────────────────────
 
 function addWeatherControl(){
-  // wx-ctrl is now in static HTML (absolutely positioned over the map) — no dynamic creation needed
+  // wx-ctrl is now in static HTML (absolutely positioned over the map)  -  no dynamic creation needed
 }
 
 async function fetchWeather(){
@@ -2790,7 +2749,7 @@ function applyWeather(wx){
       banner.style.background=`${risk.color}12`;
       banner.style.borderColor=`${risk.color}44`;
       banner.style.color=`var(--text-2)`;
-      banner.innerHTML=`<span style="font-size:18px">${icon}</span><div><b style="color:${risk.color}">WEATHER ADVISORY</b> — ${desc}, ${temp}°F · Precipitation: ${precip} in<br>Historical analysis: precipitation events correlate with <b style="color:${risk.color}">${risk.mod} collision rate</b> increase. Heightened monitoring recommended for high-risk zones.</div>`;
+      banner.innerHTML=`<span style="font-size:18px">${icon}</span><div><b style="color:${risk.color}">WEATHER ADVISORY</b>  -  ${desc}, ${temp}°F · Precipitation: ${precip} in<br>Historical analysis: precipitation events correlate with <b style="color:${risk.color}">${risk.mod} collision rate</b> increase. Heightened monitoring recommended for high-risk zones.</div>`;
     }
   }
 }
@@ -2899,7 +2858,7 @@ function updateMapLegend(){
     el.innerHTML=`
       <div class="legend-item"><div class="legend-dot" style="background:#E53E3E;border-radius:50%"></div>Safety Incident (n=500+)</div>
       <div class="legend-item"><div class="legend-dot" style="background:#3B82F6;border-radius:50%"></div>Telemetry Record (500K+ total)</div>
-      <div class="legend-item" style="font-size:9px;color:var(--text-3)">Year 1 – Year 4 · Major Metro Transit District</div>`;
+      <div class="legend-item" style="font-size:9px;color:var(--text-3)">Year 1 - Year 4 · Major Metro Transit District</div>`;
     return;
   }
   if(mapViewMode==="both"){
@@ -2907,24 +2866,24 @@ function updateMapLegend(){
       <div class="legend-item"><div class="legend-dot" style="background:#E53E3E;border-radius:50%"></div>Collision</div>
       <div class="legend-item"><div class="legend-dot" style="background:#3B82F6;border-radius:50%"></div>Video Event</div>
       <div class="legend-item"><div class="legend-dot" style="background:#C1272D"></div>High ≥80% Risk</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65–80%</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50–65%</div>`;
+      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65-80%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50-65%</div>`;
     return;
   }
   if(colorMode==="behavior"&&activeBehaviorKey){
     const b=BEHAVIORS.find(beh=>beh.key===activeBehaviorKey);
     el.innerHTML=`
       <div class="legend-item"><div class="legend-dot" style="background:#C1272D"></div>High coef (≥75th %ile)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med coef (50–75th)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Low coef (25–50th)</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Lowest (0–25th)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med coef (50-75th)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Low coef (25-50th)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Lowest (0-25th)</div>
       <div class="legend-item" style="color:${b?.color||'var(--text-2)'};font-weight:700">Coloring: ${b?.name||activeBehaviorKey}</div>
       <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;border-radius:50%"></div>Construction</div>`;
   } else {
     el.innerHTML=`
       <div class="legend-item"><div class="legend-dot" style="background:#C1272D"></div>High ≥80%</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65–80%</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50–65%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Med-High 65-80%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Moderate 50-65%</div>
       <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Low &lt;50%</div>
       <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;border-radius:50%"></div>Construction (Med)</div>
       <div class="legend-item"><div class="legend-dot" style="background:#C1272D;border-radius:50%"></div>Construction (High)</div>
@@ -2940,7 +2899,7 @@ function updateZoneDetail(z){
   const topBeh=Object.entries(z.behaviors).sort((a,b)=>b[1].mean_coef-a[1].mean_coef)[0];
   const topName=(BEHAVIORS.find(b=>b.key===topBeh[0])||{name:topBeh[0]}).name;
   const nearConst=CONSTRUCTION_DATA.filter(c=>c.zone===z.zone);
-  const action=z.risk>=.80?"Immediate supervisor dispatch + retraining":z.risk>=.65?"Schedule targeted monitoring within 24h":"Routine review — monitor trends";
+  const action=z.risk>=.80?"Immediate supervisor dispatch + retraining":z.risk>=.65?"Schedule targeted monitoring within 24h":"Routine review  -  monitor trends";
   el.innerHTML=`
     <div class="zone-title">${z.zone}</div>
     <div class="zone-chip" style="background:${c}22;color:${c}">${riskLabel(z.risk)} RISK · ${(z.risk*100).toFixed(0)}%</div>
@@ -3082,7 +3041,7 @@ function renderParamsTable(){
   const rows=[{label:"Exog (video events)",coeff:MODEL_META.exog_coeff,pvalue:MODEL_META.exog_pvalue},
     ...Object.entries(MODEL_META.ar).map(([k,v])=>({label:k.toUpperCase(),coeff:v.coeff,pvalue:v.pvalue})),
     ...Object.entries(MODEL_META.ma).map(([k,v])=>({label:k.toUpperCase(),coeff:v.coeff,pvalue:v.pvalue}))];
-  tbody.innerHTML=rows.map(r=>{const s=sigStars(r.pvalue);return`<tr><td>${r.label}</td><td>${fmtNum(r.coeff,4)}</td><td>${fmtNum(r.pvalue,4)}</td><td>${s!=="ns"?`<span class="sig-star">${s}</span>`:`<span class="sig-ns">–</span>`}</td></tr>`;}).join("");
+  tbody.innerHTML=rows.map(r=>{const s=sigStars(r.pvalue);return`<tr><td>${r.label}</td><td>${fmtNum(r.coeff,4)}</td><td>${fmtNum(r.pvalue,4)}</td><td>${s!=="ns"?`<span class="sig-star">${s}</span>`:`<span class="sig-ns">-</span>`}</td></tr>`;}).join("");
 }
 
 // ═══════════════════════════════════════════════════════════════════════
