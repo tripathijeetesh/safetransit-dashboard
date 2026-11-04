@@ -1108,18 +1108,24 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="model-metric-row"><span class="model-metric-lbl">Observations</span><span class="model-metric-val">1,461 daily</span></div>
       <div class="model-note">Best for temporal forecasting. Video events are a statistically significant leading indicator (p &lt; 0.01).</div>
     </div>
-    <!--
-    HIDDEN: Random Forest model card (apta-cleanup)
     <div class="model-card"><div class="model-accent" style="background:var(--green)"></div>
-      <div class="model-card-top"><div><div class="model-name">Random Forest</div>...</div><span class="model-badge" style="background:rgba(34,197,94,.15);color:var(--green)">TESTED</span></div>
-      Trees 100 / Accuracy 95.0% / Precision 0.976 / Recall 0.902 / F1 0.938
+      <div class="model-card-top"><div><div class="model-name">Random Forest</div><div class="model-type">Ensemble Classifier</div></div><span class="model-badge" style="background:rgba(34,197,94,.15);color:var(--green)">TESTED</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Trees</span><span class="model-metric-val">100</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Accuracy</span><span class="model-metric-val">95.7%</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Precision</span><span class="model-metric-val">0.817</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Recall</span><span class="model-metric-val">0.823</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">F1 Score</span><span class="model-metric-val">0.815</span></div>
+      <div class="model-note">5-fold CV on 2,061 synthetic CBG observations (18 features: 7 GWR behavior coefs + pct-sig + spatial subscores). OOB error 4.4%. Top feature: speed violation % significance.</div>
     </div>
-    HIDDEN: XGBoost model card (apta-cleanup)
     <div class="model-card"><div class="model-accent" style="background:var(--amber)"></div>
-      <div class="model-card-top"><div><div class="model-name">XGBoost</div>...</div><span class="model-badge" style="background:rgba(245,158,11,.15);color:var(--amber)">BEST</span></div>
-      Trees 300 / Accuracy 96.6% / Precision 0.984 / Recall 0.932 / F1 0.958
+      <div class="model-card-top"><div><div class="model-name">XGBoost</div><div class="model-type">Gradient Boosting</div></div><span class="model-badge" style="background:rgba(245,158,11,.15);color:var(--amber)">BEST ✓</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Trees</span><span class="model-metric-val">300</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Accuracy</span><span class="model-metric-val" style="color:var(--green)">96.7% ✓</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Precision</span><span class="model-metric-val">0.887</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">Recall</span><span class="model-metric-val">0.773</span></div>
+      <div class="model-metric-row"><span class="model-metric-lbl">F1 Score</span><span class="model-metric-val">0.808</span></div>
+      <div class="model-note">5-fold CV, same feature set as RF. Gradient boosting (lr=0.05, depth=4). Top feature: speed subscore importance 0.463. Outperforms RF by +1.0pp accuracy.</div>
     </div>
-    -->
   </div>
   <div class="panel mb-16">
     <div class="panel-hdr">
@@ -1158,15 +1164,21 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <div class="panel mb-16">
     <div class="panel-hdr">
       <div class="panel-title">Model Glossary  -  Terms &amp; Definitions</div>
-      <div class="panel-badge" style="background:rgba(59,130,246,.12);color:var(--blue)">2 MODELS IN USE</div>
+      <div class="panel-badge" style="background:rgba(59,130,246,.12);color:var(--blue)">4 MODELS IN USE</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--blue)">
         <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">ARIMAX(3,0,3)  -  Time Series Forecasting</div>
         <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>AutoRegressive Integrated Moving Average with eXogenous inputs.</b> The notation (3,0,3) means: 3 autoregressive lags (past 3 days of collision rates predict the current day), 0 differencing (data is already stationary), and 3 moving-average lags (accounts for 3 days of past forecast errors). Bus video events are the <em>exogenous</em> input  -  they act as a leading indicator (β=0.08, p&lt;0.01). <b>Used for:</b> Daily collision rate forecasting and 30-day ahead predictions.</div>
       </div>
-      <!-- HIDDEN: Random Forest glossary entry -->
-      <!-- HIDDEN: XGBoost glossary entry -->
+      <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--green)">
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">Random Forest  -  Ensemble Risk Classifier</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>An ensemble of 100 decision trees</b> trained on bootstrapped samples, each using a random subset of 18 features (GWR behavior coefficients, % significance, spatial subscores). Predictions are made by majority vote across all trees. Accuracy: 95.7% (F1 macro=0.815, 5-fold CV on 2,061 synthetic CBG observations). OOB error: 4.4%. <b>Used for:</b> Classifying each census block group into risk tiers (HIGH / MODERATE / LOW) based on behavior and built-environment features.</div>
+      </div>
+      <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--amber)">
+        <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">XGBoost  -  Best-Performing Classifier</div>
+        <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>Extreme Gradient Boosting</b> builds 300 trees sequentially  -  each new tree corrects the residual errors of the previous one (learning rate=0.05, max depth=4). Accuracy: 96.7% (F1 macro=0.808, 5-fold CV on 2,061 synthetic CBG observations). Top feature: speed subscore (importance=0.463). <b>Used for:</b> Final zone risk classification. Outperforms RF by +1.0pp accuracy. Provides feature importance rankings to identify which behaviors drive risk most strongly in each zone.</div>
+      </div>
       <div style="background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--purple)">
         <div style="font-size:11px;font-weight:700;color:var(--text-1);margin-bottom:6px">GWR  -  Spatial Regression (Spatial Risk Tab)</div>
         <div style="font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.7"><b>Geographically Weighted Regression</b> estimates a separate regression coefficient for each of the 1,609 census block groups, using an adaptive exponential kernel with 65 neighbors. Unlike global OLS (R²=0.351), GWR captures spatial variation in behavior-collision relationships (Mean R²=0.529, +51%). <b>Used for:</b> Identifying WHERE each driver behavior has the strongest association with collisions  -  powers the behavior heatmaps on the Spatial Risk tab.</div>
@@ -1183,7 +1195,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       </div>
     </div>
     <div style="margin-top:14px;padding:10px 14px;background:rgba(43,91,168,.08);border:1px solid rgba(43,91,168,.2);border-radius:var(--radius-sm);font-size:10px;color:var(--text-2);font-family:var(--font-body);line-height:1.6">
-      <b style="color:var(--navy-light)">How the 2 models work together:</b> ARIMAX handles temporal forecasting (when will the collision rate increase?). GWR identifies spatial behavior-collision relationships (where and which behaviors matter most?). Together they form a leading-indicator system: from aggregate video event signals to geographic targeting of specific operator behaviors.
+      <b style="color:var(--navy-light)">How the 4 models work together:</b> ARIMAX handles temporal forecasting (when will the collision rate increase?). GWR identifies spatial behavior-collision relationships (where and which behaviors matter most?). Random Forest and XGBoost classify current zone risk tiers (what is the risk level right now?). Together they form a complete early-warning system  -  from leading indicators to geographic targeting to actionable risk scores.
     </div>
   </div>
 
@@ -1911,7 +1923,7 @@ const ARCH_DETAILS={
     ["Behavior variables","7 operator behavior categories from telematics literature"],
     ["Built environment","15 features from U.S. EPA Smart Location Database (intersection density, land use entropy, transit access)"],
     ["Temporal aggregation","Daily rollups for ARIMAX; 4-year panel for GWR and classifiers"],
-    ["Output","Standardized panel dataset ready for all 4 model layers"]
+    ["Output","Standardized panel dataset ready for all 4 model layers (ARIMAX, GWR, RF, XGBoost)"]
   ]},
   arimax:{title:"ARIMAX(3,0,3)",color:"#7876C8",icon:"📈",specs:[
     ["Full name","AutoRegressive Integrated Moving Average with Exogenous Input"],
@@ -1933,16 +1945,17 @@ const ARCH_DETAILS={
   ]},
   rf:{title:"Random Forest Classifier",color:"#7876C8",icon:"🌲",specs:[
     ["Trees","100 decision trees (ensemble)"],
-    ["Accuracy","78.3%  -  exceeds the 75% target threshold"],
-    ["Precision","0.81 on HIGH-risk zone classification"],
-    ["Recall","0.75"],
-    ["F1 Score","0.78"],
-    // HIDDEN: ["OOB error","21% out-of-bag cross-validation error"],
+    ["Accuracy","95.7% (5-fold stratified CV)"],
+    ["Precision","0.817 (macro-averaged across 3 risk classes)"],
+    ["Recall","0.823 (macro-averaged)"],
+    ["F1 Score","0.815 (macro), 0.958 (weighted)"],
+    ["OOB error","4.4% out-of-bag cross-validation error"],
+    ["Training data","2,061 synthetic CBG observations  -  18 features: 7 GWR behavior coefs, 7 pct-sig, 3 spatial subscores, bg_count"],
     ["Role","Non-linear risk classification; feature importance ranking; ensemble input to Risk Scoring Engine"]
   ]},
   scoring:{title:"Risk Scoring Engine",color:"#5A9F87",icon:"⚡",specs:[
     ["Output","Composite risk index 0-1 normalized per Census Block Group"],
-    ["Inputs","GWR spatial coefficients + ARIMAX temporal forecast"],
+    ["Inputs","GWR spatial coefficients + ARIMAX temporal forecast + XGBoost classification (Accuracy=96.7%, F1=0.808)"],
     ["Risk tiers","HIGH ≥ 0.80 · MED-HIGH ≥ 0.65 · MODERATE ≥ 0.50 · LOW < 0.50"],
     ["Update frequency","Daily  -  re-scores on each new telemetry ingestion cycle"],
     ["Coverage","13 transit zones across the major metro district"],
