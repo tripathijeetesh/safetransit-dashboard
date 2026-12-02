@@ -566,6 +566,8 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <button class="tab-btn" onclick="switchTab('spatial')">SPATIAL RISK</button>
       <button class="tab-btn" onclick="switchTab('models')">MODELS</button>
       <button class="tab-btn" onclick="switchTab('alerts')">ALERTS <span class="tab-badge" id="alert-badge">7</span></button>
+      <button class="tab-btn" onclick="switchTab('nlp')">NLP SAFETY <span class="tab-badge" style="background:rgba(193,39,45,.85)">18K</span></button>
+      <button class="tab-btn" onclick="switchTab('system')">SYSTEM STATUS</button>
       <!-- HIDDEN: NLP tab button -->
       <!-- HIDDEN: System Status tab button -->
     </nav>
@@ -1323,7 +1325,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 </div>
 
 <!-- ══════ TAB 5: SYSTEM STATUS ══════ -->
-<div id="tab-system" class="tab-panel" style="display:none" data-hidden="apta-cleanup">
+<div id="tab-system" class="tab-panel" style="display:none">
   <div class="status-banner">
     <div class="status-dot"></div>
     <span class="status-op">7-STEP PIPELINE</span>
@@ -1374,7 +1376,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
 </div>
 
 <!-- ══════ TAB 6: NLP SAFETY ══════ -->
-<div id="tab-nlp" class="tab-panel" style="display:none" data-hidden="apta-cleanup">
+<div id="tab-nlp" class="tab-panel" style="display:none">
 
   <!-- Synthetic data disclaimer -->
   <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:var(--radius);padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
@@ -1645,7 +1647,7 @@ const PIPELINE_STEPS=[
   {step:2,name:"Data Cleaning",desc:"Standardize & unify records",status:"COMPLETE",progress:100,tech:"Pandas · NumPy · GeoPandas · Shapely",metrics:["Synthetic records standardized (CBG-level)","Convert to lat/long (WGS84)","Missing value imputation · unified timestamps"],lastRun:"Year 4, Q4"},
   {step:3,name:"Prediction Models",desc:"Temporal & spatial analysis",status:"COMPLETE",progress:100,tech:"ARIMAX(3,0,3) · GWR (mgwr 2.1.1) · Python/statsmodels",metrics:["ARIMAX AIC 4,030 · β=0.08 (p<0.01)","GWR AICc 3,580 · R²=0.529 (65 neighbors)","51% improvement over OLS baseline"],lastRun:"Year 4, Q4"},
   {step:4,name:"Risk Visualization",desc:"Interactive geographic mapping",status:"ACTIVE",progress:90,tech:"Google Maps JS API · GeoJSON · Choropleth · Heatmap · Open-Meteo",metrics:["13 Transit Zones  -  full district fitBounds","Behavior → GWR heatmap color mode active","Weather + construction layers live"],lastRun:"Live"},
-  {step:5,name:"Web Dashboard",desc:"5-tab analytics platform",status:"ACTIVE",progress:95,tech:"HTML5 · Chart.js 4.4 · Google Maps JS API · Open-Meteo API",metrics:["4 tabs: Overview · Spatial Risk · Models · Alerts","GWR heatmap + Risk Intervention Matrix + behavior corridors","Weather & construction data overlays"],lastRun:"Live"},
+  {step:5,name:"Web Dashboard",desc:"6-tab analytics platform",status:"ACTIVE",progress:95,tech:"HTML5 · Chart.js 4.4 · Google Maps JS API · Open-Meteo API",metrics:["6 tabs: Overview · Spatial Risk · Models · Alerts · NLP Safety · System Status","GWR heatmap + Risk Intervention Matrix + behavior corridors","Weather & construction data overlays"],lastRun:"Live"},
   {step:6,name:"Pilot Testing",desc:"Transit agency deployment",status:"IN PROGRESS",progress:45,tech:"Major Metro District  -  pending deployment",metrics:["ARIMAX 30-day forecast prototype active","GWR + RF + XGBoost pipeline validated","Transit agency review pending"],lastRun:"In Progress"},
   {step:7,name:"Performance",desc:"Model performance monitoring",status:"MONITORING",progress:100,tech:"Model performance · AIC/BIC · Spatial R²",metrics:["ARIMAX AIC 4,030 · BIC 4,078 ✓","GWR R²=0.529 · AICc=3,580 ✓","β=0.08 (p<0.01) ✓"],lastRun:"Live"}
 ];
