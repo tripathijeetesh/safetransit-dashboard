@@ -603,7 +603,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <div class="status-banner">
     <div class="status-dot"></div>
     <span class="status-op">SIMULATION ENVIRONMENT ACTIVE</span>
-    <span class="status-desc">Major Metro District · Regional Transit Fleet · 4 analytical models (ARIMAX · GWR · RF · XGBoost) · Research: Guo et al., TRR 2026</span>
+    <span class="status-desc">Major Metro District · Regional Transit Fleet · 4 analytical models (ARIMAX · GWR · RF · XGBoost)</span>
     <span class="status-side">Research: TRR 2026</span>
   </div>
   <div class="metrics-row">
@@ -635,6 +635,13 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="metric-sub">Active in metro transit district</div>
       <div class="metric-accent" style="background:linear-gradient(90deg,var(--amber),transparent)"></div>
     </div>
+    <div class="metric-card" style="border-top:2px solid #C99050">
+      <div class="metric-pulse" style="background:#C99050"></div>
+      <div class="metric-label">XGBoost Classifier Accuracy</div>
+      <div class="metric-value">96.7%</div>
+      <div class="metric-sub">Best model · 5-fold CV · n=2,061 CBGs</div>
+      <div class="metric-accent" style="background:linear-gradient(90deg,#C99050,transparent)"></div>
+    </div>
   </div>
   <div class="grid-2 mb-16">
     <div class="panel">
@@ -654,6 +661,15 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         <div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">Risk Score</div>
       </div>
       <div id="top-zones"></div>
+      <div style="margin-top:10px;padding:8px 10px;background:rgba(0,0,0,.03);border-radius:var(--radius-sm);border-top:1px solid var(--border)">
+        <div style="font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Risk Score — GWR Composite Index (0.00–1.00)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(193,39,45,.12);color:#C1272D;font-weight:700">HIGH ≥0.80</span>
+          <span style="font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(245,158,11,.12);color:#D97706;font-weight:700">MED-HIGH ≥0.65</span>
+          <span style="font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(34,197,94,.12);color:#16A34A;font-weight:700">MODERATE ≥0.50</span>
+          <span style="font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(59,130,246,.12);color:#2563EB;font-weight:700">LOW &lt;0.50</span>
+        </div>
+      </div>
     </div>
   </div>
   <div class="panel mb-16">
@@ -672,7 +688,10 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="insight-title"><div class="insight-icon" style="background:rgba(193,39,45,.15)">📡</div>Early Warning Signal</div>
       <div class="insight-body">Bus video events are a statistically significant leading indicator of the collision rate (β=0.08, p&lt;0.01), enabling proactive supervisor dispatch before incidents.</div>
     </div>
-    <!-- REMOVED: +22% weather claim (not in Guo et al. TRR 2026) -->
+    <div class="insight-card">
+      <div class="insight-title"><div class="insight-icon" style="background:rgba(99,102,241,.15)">🌧</div>Weather &amp; Construction Overlay</div>
+      <div class="insight-body">Weather and construction zones are contextual risk overlays. Adverse conditions (precipitation, reduced visibility) may compound behavioral risk — zones with active construction AND adverse weather are flagged for elevated monitoring priority.</div>
+    </div>
     <div class="insight-card">
       <div class="insight-title"><div class="insight-icon" style="background:rgba(34,197,94,.15)">📈</div>XGBoost Leads</div>
       <div class="insight-body">XGBoost achieves 96.7% accuracy (F1 macro=0.808, 5-fold CV) on risk classification, outperforming Random Forest (95.7%) on 2,061 synthetic CBG observations. Speed violation significance is the top predictive feature (importance: 0.463).</div>
@@ -741,12 +760,12 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <div class="ctrl-sep"></div>
     <span class="ctrl-label">LAYERS:</span>
     <button class="toggle-btn on" id="tog-zones" onclick="toggleMapLayer('zones')">Risk Zones</button>
-    <button class="toggle-btn on" id="tog-corridors" onclick="toggleMapLayer('corridors')">🛣 Street Corridors</button>
+    <button class="toggle-btn" id="tog-transit" onclick="toggleMapLayer('transit')">🚌 Transit Routes</button>
     <button class="toggle-btn" id="tog-heat" onclick="toggleMapLayer('heat')">Heat Map</button>
     <button class="toggle-btn" id="tog-gwrheat" onclick="toggleMapLayer('gwrheat')" title="GWR coefficient heatmap  -  select a behavior card first">🔥 GWR Heatmap</button>
     <button class="toggle-btn on" id="tog-wx" onclick="toggleMapLayer('weather')">⛅ Weather</button>
     <button class="toggle-btn" id="tog-aadt" onclick="toggleMapLayer('aadt')" title="Annual Average Daily Traffic  -  Live data: DC DDOT/DCGIS 2023 · Road segments colored &amp; weighted by traffic volume">🚗 AADT</button>
-    <button class="toggle-btn on" id="tog-const" onclick="toggleMapLayer('construction')">🚧 Construction</button>
+    <button class="toggle-btn" id="tog-const" onclick="toggleMapLayer('construction')">🚧 Construction</button>
     <div class="ctrl-sep"></div>
     <span class="ctrl-label">VIEW:</span>
     <button class="toggle-btn on" id="view-risk" onclick="setMapView('risk')">Risk Map</button>
@@ -808,8 +827,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Low &lt;50%</div>
         <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;border-radius:50%"></div>Construction (Active)</div>
         <div class="legend-item"><div class="legend-dot" style="background:#C1272D;border-radius:50%"></div>Construction (High Impact)</div>
-        <div class="legend-item"><div style="width:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#A855F7,#C1272D);flex-shrink:0"></div>Behavior Corridors</div>
-        <div class="legend-item" style="font-size:9px;color:var(--text-3)">Click corridor or behavior card to highlight</div>
+        <div class="legend-item" style="font-size:9px;color:var(--text-3);font-style:italic">Select a behavior card below to show risk corridors</div>
       </div>
       <!-- GWR Heatmap Dynamic Legend  -  shown when behavior selected -->
       <div id="gwr-heatmap-panel">
@@ -1151,7 +1169,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   </div>
   <div class="grid-2 mb-16">
     <div class="panel">
-      <div class="panel-hdr"><div class="panel-title">30-Day Forecast  -  Year 4+</div><div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div></div>
+      <div class="panel-hdr"><div class="panel-title">30-Day Forecast  -  Year 4+</div><div style="display:flex;gap:6px"><div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div><div class="panel-badge" style="background:rgba(99,102,241,.12);color:#6366F1">90% CI</div></div></div>
       <div style="position:relative;height:160px"><canvas id="chart-forecast2"></canvas></div>
     </div>
     <div class="panel">
@@ -1909,7 +1927,7 @@ function sigStars(p){if(p<.001)return"***";if(p<.01)return"**";if(p<.05)return"*
 function fmtNum(n,d=2){return typeof n==="number"?n.toFixed(d):n;}
 function wxIcon(c){if(c===0)return"☀";if(c<=3)return"⛅";if(c<=48)return"🌫";if(c<=55)return"🌦";if(c<=65)return"🌧";if(c<=75)return"❄";if(c<=82)return"🌧";return"⛈";}
 function wxDesc(c){const m={0:"Clear Sky",1:"Mainly Clear",2:"Partly Cloudy",3:"Overcast",45:"Foggy",48:"Icy Fog",51:"Light Drizzle",53:"Drizzle",55:"Dense Drizzle",61:"Slight Rain",63:"Moderate Rain",65:"Heavy Rain",71:"Light Snow",73:"Moderate Snow",75:"Heavy Snow",80:"Rain Showers",81:"Moderate Showers",82:"Violent Showers",95:"Thunderstorm",96:"Thunderstorm+Hail",99:"Heavy Thunderstorm"};return m[c]||"Unknown";}
-function wxRiskMod(c,precip){if(precip>5||c===65||c>=71&&c<=75||c>=95)return{level:"HIGH",mod:"+40%",color:"#C1272D"};if(precip>0.5||c>=61&&c<65||c===82)return{level:"MED",mod:"+22%",color:"#F59E0B"};if(c>=45&&c<=55)return{level:"MOD",mod:"+12%",color:"#F59E0B"};return{level:"LOW",mod:"Normal",color:"#22C55E"};}
+function wxRiskMod(c,precip){if(precip>5||c===65||c>=71&&c<=75||c>=95)return{level:"HIGH",mod:"elevated",color:"#C1272D"};if(precip>0.5||c>=61&&c<65||c===82)return{level:"MED",mod:"moderately elevated",color:"#F59E0B"};if(c>=45&&c<=55)return{level:"MOD",mod:"slightly elevated",color:"#F59E0B"};return{level:"LOW",mod:"normal",color:"#22C55E"};}
 
 // ═══════════════════════════════════════════════════════════════════════
 // THEME
@@ -2059,6 +2077,7 @@ function initPredChart(){
 
 function initForecastChart(id){
   const ctx=document.getElementById(id);if(!ctx)return;
+  const isModels=id==="chart-forecast2";
   return new Chart(ctx.getContext("2d"),{type:"line",
     data:{labels:FORECAST_DATA.map(d=>d.label),datasets:[
       {label:"CI Upper",data:FORECAST_DATA.map(d=>d.ci_hi),borderColor:"transparent",backgroundColor:"rgba(193,39,45,0.08)",fill:"+1",pointRadius:0,tension:0.3},
@@ -2066,7 +2085,19 @@ function initForecastChart(id){
       {label:"CI Lower",data:FORECAST_DATA.map(()=>0),borderColor:"transparent",backgroundColor:"rgba(193,39,45,0.08)",fill:"-1",pointRadius:0}
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tooltipDefaults(),callbacks:{label:c=>c.datasetIndex===1?` Forecast: ${c.parsed.y.toFixed(3)}`:null}}},
-      scales:{x:{grid:{color:chartColors().grid},ticks:{color:chartColors().tick,font:{family:"JetBrains Mono",size:8},maxTicksLimit:10}},y:{grid:{color:chartColors().grid},ticks:{color:chartColors().tick,font:{family:"JetBrains Mono",size:9}},min:0}}}});
+      scales:{
+        x:{
+          title:isModels?{display:true,text:"Forecast Day (Jan 2024)",color:chartColors().tick,font:{family:"JetBrains Mono",size:8}}:{display:false},
+          grid:{color:chartColors().grid},
+          ticks:{color:chartColors().tick,font:{family:"JetBrains Mono",size:8},maxTicksLimit:10}
+        },
+        y:{
+          title:isModels?{display:true,text:"Collision Rate / VMT",color:chartColors().tick,font:{family:"JetBrains Mono",size:8}}:{display:false},
+          grid:{color:chartColors().grid},
+          ticks:{color:chartColors().tick,font:{family:"JetBrains Mono",size:9}},
+          min:0
+        }
+      }}});
 }
 
 function renderTopZones(){
@@ -2085,7 +2116,8 @@ let googleMap=null,choroplethPolygons=[],riskCentroidCircles=[],heatmapLayer=nul
 let aadtPolylines=[],showAadt=false,aadtLoaded=false,aadtInfoWin=null;
 let collisionDots=null,videoDots=null,studyOutline=null;
 let gwrHeatmapLayer=null,showGWRHeat=false,gwrHeatBehaviorKey=null;
-let selectedZonePolygon=null,showZones=true,showHeat=false,showWx=true,showConst=true,showCorridors=true;
+let transitLayer=null,showTransit=false;
+let selectedZonePolygon=null,showZones=true,showHeat=false,showWx=true,showConst=false,showCorridors=false;
 let colorMode="composite",activeBehaviorKey=null,activeBehaviorFilter=null;
 let mapViewMode="risk"; // "risk","dist","both"
 let leafletMap=null; // kept for compatibility checks
@@ -2118,7 +2150,7 @@ function setMapView(mode){
   const showData=mode==="dist"||mode==="both";
   choroplethPolygons.forEach(p=>p.setOptions({visible:showRisk&&showZones}));
   riskCentroidCircles.forEach(c=>c.setMap(showRisk&&showZones?googleMap:null));
-  corridorPolylines.forEach(p=>p.setMap((showRisk&&showCorridors)?googleMap:null));
+  corridorPolylines.forEach(p=>p.setMap(showRisk&&activeBehaviorKey?googleMap:null));
   constMarkers.forEach(m=>m.setMap((showRisk&&showConst)?googleMap:null));
   aadtPolylines.forEach(p=>p.setMap(showAadt?googleMap:null));
   // Distribution layers  -  use setMap (Markers/Polylines use setMap, Polygons use setVisible)
@@ -2448,12 +2480,12 @@ function buildGMCorridors(filterKey){
     const beh=BEHAVIORS.find(b=>b.key===corr.behavior);
     const color=beh?beh.color:"#8B96B0";
     const w={HIGH:6,MED:4,LOW:3}[corr.risk]||4;
-    const visible=(mapViewMode==="risk"||mapViewMode==="both")&&showCorridors;
+    const showOnMap=(mapViewMode==="risk"||mapViewMode==="both")&&!!filterKey;
     const line=new google.maps.Polyline({
       path:corr.coords.map(c=>({lat:c[0],lng:c[1]})),
-      strokeColor:color,strokeOpacity:filterKey?0.95:0.80,strokeWeight:w,
+      strokeColor:color,strokeOpacity:0.95,strokeWeight:w,
       icons:corr.risk==="MED"?[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,scale:3},offset:"0",repeat:"12px"}]:[],
-      map:(mapViewMode==="risk"||mapViewMode==="both")&&showCorridors?googleMap:null,
+      map:showOnMap?googleMap:null,
       zIndex:5
     });
     const routeList=corr.routes.join(", ");
@@ -2473,7 +2505,7 @@ function buildGMCorridors(filterKey){
     const mid=corr.coords[Math.floor(corr.coords.length/2)];
     const dot=new google.maps.Marker({
       position:{lat:mid[0],lng:mid[1]},
-      map:(mapViewMode==="risk"||mapViewMode==="both")&&showCorridors?googleMap:null,
+      map:showOnMap?googleMap:null,
       icon:{path:google.maps.SymbolPath.CIRCLE,scale:corr.weight||4,fillColor:color,fillOpacity:0.95,strokeColor:"#fff",strokeWeight:1.5},
       zIndex:6
     });
@@ -2807,7 +2839,7 @@ function applyWeather(wx){
       banner.style.background=`${risk.color}12`;
       banner.style.borderColor=`${risk.color}44`;
       banner.style.color=`var(--text-2)`;
-      banner.innerHTML=`<span style="font-size:18px">${icon}</span><div><b style="color:${risk.color}">WEATHER ADVISORY</b>  -  ${desc}, ${temp}°F · Precipitation: ${precip} in<br>Historical analysis: precipitation events correlate with <b style="color:${risk.color}">${risk.mod} collision rate</b> increase. Heightened monitoring recommended for high-risk zones.</div>`;
+      banner.innerHTML=`<span style="font-size:18px">${icon}</span><div><b style="color:${risk.color}">WEATHER ADVISORY</b>  -  ${desc}, ${temp}°F · Precipitation: ${precip} in<br>Adverse weather may compound behavioral risk. Active construction zones with adverse conditions are flagged for elevated monitoring priority.</div>`;
     }
   }
 }
@@ -2823,10 +2855,15 @@ function toggleMapLayer(which){
     document.getElementById("tog-zones").classList.toggle("on",showZones);
     choroplethPolygons.forEach(p=>p.setOptions({visible:showRisk&&showZones}));
     riskCentroidCircles.forEach(c=>c.setMap(showRisk&&showZones?googleMap:null));
-  } else if(which==="corridors"){
-    showCorridors=!showCorridors;
-    document.getElementById("tog-corridors").classList.toggle("on",showCorridors);
-    corridorPolylines.forEach(p=>p.setMap(showRisk&&showCorridors?googleMap:null));
+  } else if(which==="transit"){
+    showTransit=!showTransit;
+    document.getElementById("tog-transit").classList.toggle("on",showTransit);
+    if(showTransit){
+      if(!transitLayer)transitLayer=new google.maps.TransitLayer();
+      transitLayer.setMap(googleMap);
+    } else {
+      if(transitLayer)transitLayer.setMap(null);
+    }
   } else if(which==="heat"){
     showHeat=!showHeat;
     document.getElementById("tog-heat").classList.toggle("on",showHeat);
@@ -3061,12 +3098,6 @@ function selectBehaviorCard(key,cardEl){
   updateMapLegend();
   // Filter corridors to only show selected behavior
   refreshCorridorLayer();
-  // Ensure corridor layer is visible
-  if(!showCorridors){
-    showCorridors=true;
-    document.getElementById("tog-corridors").classList.add("on");
-  }
-  refreshCorridorLayer();
   // ── Auto-build GWR heatmap for this behavior ──────────────────────
   // Small delay lets corridor layer redraw first, then heatmap renders on top
   setTimeout(()=>buildGWRHeatmap(key),80);
@@ -3115,7 +3146,7 @@ let dismissedAlerts=new Set(),alertFilter="all";
 function renderAlerts(){
   const el=document.getElementById("alert-list");if(!el)return;
   const vis=ALERTS.filter(a=>!dismissedAlerts.has(a.id)&&(alertFilter==="all"||a.severity===alertFilter));
-  document.getElementById("m-alerts").textContent=ALERTS.filter(a=>!dismissedAlerts.has(a.id)).length;
+  const _mAl=document.getElementById("m-alerts");if(_mAl)_mAl.textContent=ALERTS.filter(a=>!dismissedAlerts.has(a.id)).length;
   document.getElementById("alert-badge").textContent=ALERTS.filter(a=>!dismissedAlerts.has(a.id)).length;
   if(!vis.length){el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-3)">No alerts match filter.</div>`;return;}
   el.innerHTML=vis.map(a=>{const c=sevColor(a.severity);
@@ -3126,7 +3157,7 @@ function renderAlerts(){
     </div>`;}).join("");
 }
 
-function dismissAlert(id){dismissedAlerts.add(id);document.getElementById("alert-"+id)?.remove();const r=ALERTS.filter(a=>!dismissedAlerts.has(a.id)).length;document.getElementById("m-alerts").textContent=r;document.getElementById("alert-badge").textContent=r;}
+function dismissAlert(id){dismissedAlerts.add(id);document.getElementById("alert-"+id)?.remove();const r=ALERTS.filter(a=>!dismissedAlerts.has(a.id)).length;const _mAl2=document.getElementById("m-alerts");if(_mAl2)_mAl2.textContent=r;document.getElementById("alert-badge").textContent=r;}
 
 function filterAlerts(sev,btn){document.querySelectorAll(".filter-row .filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");alertFilter=sev;renderAlerts();}
 
