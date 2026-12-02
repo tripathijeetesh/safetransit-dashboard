@@ -629,7 +629,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <!-- HIDDEN: Active Alerts card -->
     <div class="metric-card" style="border-top:2px solid var(--amber)">
       <div class="metric-label">Construction Zones</div>
-      <div class="metric-value sm">10</div>
+      <div class="metric-value sm">12</div>
       <div class="metric-sub">Active in metro transit district</div>
       <div class="metric-accent" style="background:linear-gradient(90deg,var(--amber),transparent)"></div>
     </div>
@@ -659,7 +659,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div class="panel-title">30-Day Forward Forecast  -  Year 4+</div>
       <div class="flex gap-8">
         <div class="panel-badge" style="background:rgba(193,39,45,.12);color:var(--red)">ARIMAX Out-of-Sample</div>
-        <div class="panel-badge" style="background:rgba(245,158,11,.1);color:var(--amber)">90% CI</div>
+        <!-- REMOVED: 90% CI badge - CI level not stated in Guo et al. TRR 2026 -->
       </div>
     </div>
     <div style="font-size:10px;color:var(--text-2);margin-bottom:10px;font-family:var(--font-body)">Exogenous proxy: last 30 days of observed video event volume (2023-12-01 - 2023-12-31).</div>
@@ -1617,8 +1617,8 @@ const ALERTS=[
   {id:4,time:"Year 4, Q4",severity:"HIGH",zone:"Arlington VA",behavior:"Driver Unbelted (coef=0.364)",events:262,action:"Immediate supervisor dispatch + operator retraining"},
   {id:5,time:"Year 4, Q4",severity:"MED",zone:"Ward 7 DC",behavior:"Pedestrian/Cyclist (coef=0.415)",events:65,action:"Schedule targeted monitoring within 24h"},
   {id:6,time:"Year 4, Q4",severity:"MED",zone:"Ward 2 DC",behavior:"Driver Unbelted (coef=0.330)",events:58,action:"Schedule targeted monitoring within 24h"},
-  {id:7,time:"Year 4, Q4",severity:"MED",zone:"Prince George's MD",behavior:"Pedestrian/Cyclist (coef=0.294)",events:409,action:"Schedule targeted monitoring within 24h"},
-  {id:8,time:"Year 4, Q4",severity:"MED",zone:"Fairfax County VA",behavior:"Driver Unbelted (coef=0.321)",events:452,action:"Schedule targeted monitoring within 24h  -  Priority express and arterial corridor routes"}
+  {id:7,time:"Year 4, Q4",severity:"MED",zone:"Prince George's MD",behavior:"Pedestrian/Cyclist (coef=0.294)",events:409,action:"Schedule targeted monitoring within 24h"}
+  // REMOVED: Fairfax County VA (risk=0.625 < 0.65 MED threshold - does not qualify for alert)
 ];
 
 const MODEL_META={
@@ -1629,11 +1629,11 @@ const MODEL_META={
 
 const PIPELINE_STEPS=[
   {step:1,name:"Data Pipeline",desc:"Ingest & automate data flow",status:"COMPLETE",progress:100,tech:"Python 3.8 · PostgreSQL · Apache Airflow · 24hr automation",metrics:["500K+ synthetic records ingested","4 data sources connected","Schema v2.1 deployed"],lastRun:"Year 4, Q4"},
-  {step:2,name:"Data Cleaning",desc:"Standardize & unify records",status:"COMPLETE",progress:100,tech:"Pandas · NumPy · GeoPandas · Shapely",metrics:["4,383 records standardized","Convert to lat/long (WGS84)","Fill 12 missing values · unified timestamps"],lastRun:"Year 4, Q4"},
+  {step:2,name:"Data Cleaning",desc:"Standardize & unify records",status:"COMPLETE",progress:100,tech:"Pandas · NumPy · GeoPandas · Shapely",metrics:["Synthetic records standardized (CBG-level)","Convert to lat/long (WGS84)","Missing value imputation · unified timestamps"],lastRun:"Year 4, Q4"},
   {step:3,name:"Prediction Models",desc:"Temporal & spatial analysis",status:"COMPLETE",progress:100,tech:"ARIMAX(3,0,3) · GWR (mgwr 2.1.1) · Python/statsmodels",metrics:["ARIMAX AIC 4,030 · β=0.08 (p<0.01)","GWR AICc 3,580 · R²=0.529 (65 neighbors)","51% improvement over OLS baseline"],lastRun:"Year 4, Q4"},
   {step:4,name:"Risk Visualization",desc:"Interactive geographic mapping",status:"ACTIVE",progress:90,tech:"Google Maps JS API · GeoJSON · Choropleth · Heatmap · Open-Meteo",metrics:["13 Transit Zones  -  full district fitBounds","Behavior → GWR heatmap color mode active","Weather + construction layers live"],lastRun:"Live"},
   {step:5,name:"Web Dashboard",desc:"5-tab analytics platform",status:"ACTIVE",progress:95,tech:"HTML5 · Chart.js 4.4 · Google Maps JS API · Open-Meteo API",metrics:["4 tabs: Overview · Spatial Risk · Models · Alerts","GWR heatmap + Risk Intervention Matrix + behavior corridors","Weather & construction data overlays"],lastRun:"Live"},
-  {step:6,name:"Pilot Testing",desc:"Transit agency deployment",status:"IN PROGRESS",progress:45,tech:"Major Metro District · AWS/GCP deployment planned",metrics:["30-day forecast active  -  Year 4+","500+ safety incidents validated","AWS/GCP cloud deployment TBD","Official feedback pending"],lastRun:"In Progress"},
+  {step:6,name:"Pilot Testing",desc:"Transit agency deployment",status:"IN PROGRESS",progress:45,tech:"Major Metro District  -  pending deployment",metrics:["ARIMAX 30-day forecast prototype active","GWR + RF + XGBoost pipeline validated","Transit agency review pending"],lastRun:"In Progress"},
   {step:7,name:"Performance",desc:"Model performance monitoring",status:"MONITORING",progress:100,tech:"Model performance · AIC/BIC · Spatial R²",metrics:["ARIMAX AIC 4,030 · BIC 4,078 ✓","GWR R²=0.529 · AICc=3,580 ✓","β=0.08 (p<0.01) ✓"],lastRun:"Live"}
 ];
 
@@ -1951,7 +1951,7 @@ const ARCH_DETAILS={
     ["Accuracy","95.7% (5-fold stratified CV)"],
     ["Precision","0.817 (macro-averaged across 3 risk classes)"],
     ["Recall","0.823 (macro-averaged)"],
-    ["F1 Score","0.815 (macro), 0.958 (weighted)"],
+    ["F1 Score","0.815 (macro, 5-fold stratified CV)"],
     ["OOB error","4.4% out-of-bag cross-validation error"],
     ["Training data","2,061 synthetic CBG observations  -  18 features: 7 GWR behavior coefs, 7 pct-sig, 3 spatial subscores, bg_count"],
     ["Role","Non-linear risk classification; feature importance ranking; ensemble input to Risk Scoring Engine"]
