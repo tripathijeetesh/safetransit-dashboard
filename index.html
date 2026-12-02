@@ -923,11 +923,23 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         </tr>
       </thead>
       <tbody>
-        <!-- Row 1: Pedestrian -->
+        <!-- Row 1: Driver Unbelted — highest mean GWR coeff 0.4286 -->
+        <tr class="rim-main-row" onclick="toggleRimRow(this)">
+          <td><span class="rim-sev rim-critical">🔴 Critical</span></td>
+          <td><strong>Driver Unbelted</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
+          <td><span class="rim-coef">0.43</span></td>
+          <td>Suburban outer zones (suburban Virginia peak)</td>
+          <td>Jurisdiction-targeted compliance campaigns; pre-departure seatbelt checklist</td>
+        </tr>
+        <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
+          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Telematics alert integration for unbelted detection at trip start</div></div>
+          <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Fleet Operations</div></div>
+        </div></td></tr>
+        <!-- Row 2: Pedestrian — 0.4173 -->
         <tr class="rim-main-row" onclick="toggleRimRow(this)">
           <td><span class="rim-sev rim-critical">🔴 Critical</span></td>
           <td><strong>Pedestrian &amp; Bicyclist Interaction</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.47</span></td>
+          <td><span class="rim-coef">0.42</span></td>
           <td>Widespread  -  largest geographic coverage</td>
           <td>Pedestrian infrastructure audit at flagged crossings; signal timing optimization</td>
         </tr>
@@ -935,11 +947,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Operator awareness training for vulnerable road user zones</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Agency Safety + City DOT</div></div>
         </div></td></tr>
-        <!-- Row 2: Speed -->
+        <!-- Row 3: Speed — 0.2575 -->
         <tr class="rim-main-row" onclick="toggleRimRow(this)">
-          <td><span class="rim-sev rim-critical">🔴 Critical</span></td>
+          <td><span class="rim-sev rim-high">🟠 High</span></td>
           <td><strong>Posted Speed Violation</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.32</span></td>
+          <td><span class="rim-coef">0.26</span></td>
           <td>Urban-suburban transition corridors</td>
           <td>Dynamic speed signage on transition corridors; corridor-specific enforcement</td>
         </tr>
@@ -947,11 +959,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Route-level speed profiling; operator coaching at depot level</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Operations + Enforcement</div></div>
         </div></td></tr>
-        <!-- Row 3: Late Response -->
+        <!-- Row 4: Late Response — 0.1806 -->
         <tr class="rim-main-row" onclick="toggleRimRow(this)">
           <td><span class="rim-sev rim-high">🟠 High</span></td>
           <td><strong>Late Response</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.24</span></td>
+          <td><span class="rim-coef">0.18</span></td>
           <td>High-cognitive-demand corridors  -  frequent signals, school zones</td>
           <td>Route-specific fatigue and attention monitoring protocols</td>
         </tr>
@@ -959,35 +971,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Signal timing review to reduce cognitive overload on flagged corridors</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Safety + Infrastructure</div></div>
         </div></td></tr>
-        <!-- Row 4: Driver Unbelted -->
-        <tr class="rim-main-row" onclick="toggleRimRow(this)">
-          <td><span class="rim-sev rim-high">🟠 High</span></td>
-          <td><strong>Driver Unbelted</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.63<span class="rim-coef-note">*</span></span></td>
-          <td>Suburban outer zones (study area peak)</td>
-          <td>Jurisdiction-targeted compliance campaigns; pre-departure seatbelt checklist</td>
-        </tr>
-        <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
-          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Telematics alert integration for unbelted detection at trip start</div></div>
-          <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Fleet Operations</div></div>
-        </div></td></tr>
-        <!-- Row 5: Incomplete Stop -->
-        <tr class="rim-main-row" onclick="toggleRimRow(this)">
-          <td><span class="rim-sev rim-moderate">🟡 Moderate</span></td>
-          <td><strong>Incomplete Stop</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.21</span></td>
-          <td>Suburban intersection clusters</td>
-          <td>Intersection design review in flagged suburban zones; stop sign visibility audit</td>
-        </tr>
-        <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
-          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Context-sensitive policy: distinguish rolling stops in low-speed dense environments</div></div>
-          <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Safety + Planning</div></div>
-        </div></td></tr>
-        <!-- Row 6: Food & Drink -->
+        <!-- Row 5: Food & Drink — 0.1258 -->
         <tr class="rim-main-row" onclick="toggleRimRow(this)">
           <td><span class="rim-sev rim-moderate">🟡 Moderate</span></td>
           <td><strong>Food &amp; Drink</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.24</span></td>
+          <td><span class="rim-coef">0.13</span></td>
           <td>Outlying sub-regions; mixed-use suburban corridors</td>
           <td>In-cab distraction monitoring policy; depot-level enforcement by route geography</td>
         </tr>
@@ -995,11 +983,11 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Operator scheduling review  -  distraction behaviors may correlate with fatigue windows</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Operations + HR</div></div>
         </div></td></tr>
-        <!-- Row 7: Failed to Keep an Out -->
+        <!-- Row 6: Failed to Keep Out — 0.1120 -->
         <tr class="rim-main-row" onclick="toggleRimRow(this)">
           <td><span class="rim-sev rim-moderate">🟡 Moderate</span></td>
           <td><strong>Failed to Keep an Out</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
-          <td><span class="rim-coef">0.19</span></td>
+          <td><span class="rim-coef">0.11</span></td>
           <td>Open corridors  -  northern zones; suburban transit hubs</td>
           <td>Defensive driving curriculum update; following-distance telematics alerts</td>
         </tr>
@@ -1007,9 +995,21 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
           <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Environmental audit in constrained depots where behavior reflects infrastructure, not operator risk</div></div>
           <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Training + Infrastructure</div></div>
         </div></td></tr>
+        <!-- Row 7: Incomplete Stop — 0.0693 -->
+        <tr class="rim-main-row" onclick="toggleRimRow(this)">
+          <td><span class="rim-sev rim-moderate">🟡 Moderate</span></td>
+          <td><strong>Incomplete Stop</strong><div class="rim-expand-hint">▶ click for secondary + responsible party</div></td>
+          <td><span class="rim-coef">0.07</span></td>
+          <td>Suburban intersection clusters</td>
+          <td>Intersection design review in flagged suburban zones; stop sign visibility audit</td>
+        </tr>
+        <tr class="rim-detail-row"><td colspan="5"><div class="rim-detail-inner">
+          <div><div class="rim-detail-lbl">Secondary Intervention</div><div class="rim-detail-val">Context-sensitive policy: distinguish rolling stops in low-speed dense environments</div></div>
+          <div><div class="rim-detail-lbl">Responsible Party</div><div class="rim-responsible">Safety + Planning</div></div>
+        </div></td></tr>
       </tbody>
     </table>
-    <div style="font-size:8px;color:var(--text-3);font-family:var(--font-body);margin-top:6px;line-height:1.5">* Driver Unbelted coefficient 0.63 represents the suburban Virginia peak value (study area range: 0.08-0.63). Not a single global coefficient.</div>
+    <div style="font-size:8px;color:var(--text-3);font-family:var(--font-body);margin-top:6px;line-height:1.5">Coefficients are study area mean local GWR estimates across significantly positive block groups (p &lt; 0.05), adaptive exponential kernel, 65 neighbors. Ordered by mean coefficient magnitude. Source: Guo, Liang, Tripathi et al., TRR 2026.</div>
     <!-- Two callout boxes -->
     <div class="rim-callout-row">
       <div class="rim-callout" style="border-left:3px solid var(--amber)">
@@ -2047,8 +2047,8 @@ function initForecastChart(id){
 function renderTopZones(){
   const el=document.getElementById("top-zones");if(!el)return;
   el.innerHTML=[...ZONE_DATA].sort((a,b)=>b.risk-a.risk).slice(0,8).map((z,i)=>{
-    const c=riskColor(z.risk),p=(z.risk*100).toFixed(0);
-    return `<div class="rank-row" onclick="switchTab('spatial')"><span class="rank-num">${i+1}</span><div style="flex:1"><div class="rank-name">${z.zone}</div><div class="rank-track"><div class="rank-fill" style="width:${p}%;background:${c}"></div></div></div><span class="rank-val" style="color:${c}">${p}%</span><span style="font-size:9px;padding:2px 7px;border-radius:4px;background:${c}22;color:${c};font-weight:700;margin-left:6px">${riskLabel(z.risk)}</span></div>`;
+    const c=riskColor(z.risk);
+    return `<div class="rank-row" onclick="switchTab('spatial')"><span class="rank-num">${i+1}</span><div style="flex:1"><div class="rank-name">${z.zone}</div><div class="rank-track"><div class="rank-fill" style="width:${(z.risk*100).toFixed(0)}%;background:${c}"></div></div></div><span class="rank-val" style="color:${c}">${z.risk.toFixed(2)}</span><span style="font-size:9px;padding:2px 7px;border-radius:4px;background:${c}22;color:${c};font-weight:700;margin-left:6px">${riskLabel(z.risk)}</span></div>`;
   }).join("");
 }
 
@@ -2056,7 +2056,7 @@ function renderTopZones(){
 // GOOGLE MAPS + SPATIAL TAB
 // ═══════════════════════════════════════════════════════════════════════
 
-let googleMap=null,choroplethPolygons=[],heatmapLayer=null,constMarkers=[],corridorPolylines=[],wxInfoWindow=null;
+let googleMap=null,choroplethPolygons=[],riskCentroidCircles=[],heatmapLayer=null,constMarkers=[],corridorPolylines=[],wxInfoWindow=null;
 let aadtPolylines=[],showAadt=false,aadtLoaded=false,aadtInfoWin=null;
 let collisionDots=null,videoDots=null,studyOutline=null;
 let gwrHeatmapLayer=null,showGWRHeat=false,gwrHeatBehaviorKey=null;
@@ -2092,6 +2092,7 @@ function setMapView(mode){
   const showRisk=mode==="risk"||mode==="both";
   const showData=mode==="dist"||mode==="both";
   choroplethPolygons.forEach(p=>p.setOptions({visible:showRisk&&showZones}));
+  riskCentroidCircles.forEach(c=>c.setMap(showRisk&&showZones?googleMap:null));
   corridorPolylines.forEach(p=>p.setMap((showRisk&&showCorridors)?googleMap:null));
   constMarkers.forEach(m=>m.setMap((showRisk&&showConst)?googleMap:null));
   aadtPolylines.forEach(p=>p.setMap(showAadt?googleMap:null));
@@ -2264,7 +2265,8 @@ function buildGMChoropleth(){
     const infoWin=new google.maps.InfoWindow();
     polygon.addListener("mouseover",function(e){
       const c=riskColor(z.risk);
-      infoWin.setContent(`<div class="lf-tip"><b>${zName}</b><br>Risk: <b style="color:${c}">${(z.risk*100).toFixed(0)}%  -  ${riskLabel(z.risk)}</b><br>Block Groups: ${Object.values(z.behaviors)[0].bg_count}</div>`);
+      const rnk=[...ZONE_DATA].sort((a,b)=>b.risk-a.risk).findIndex(d=>d.zone===zName)+1;
+      infoWin.setContent(`<div class="lf-tip"><b>${zName}</b><br>Risk Priority Index: <b style="color:${c}">${z.risk.toFixed(2)} · Rank ${rnk}/${ZONE_DATA.length} · ${riskLabel(z.risk)}</b><br>Block Groups: ${Object.values(z.behaviors)[0].bg_count}</div>`);
       infoWin.setPosition(e.latLng);
       infoWin.open(googleMap);
     });
@@ -2283,6 +2285,21 @@ function buildGMChoropleth(){
       document.querySelector(`.rank-row[data-zone="${zName}"]`)?.classList.add("selected");
     });
     choroplethPolygons.push(polygon);
+  });
+  // Risk-scaled centroid circles: make high-risk small zones visually prominent
+  riskCentroidCircles.forEach(c=>c.setMap(null));
+  riskCentroidCircles=[];
+  ZONE_DATA.forEach(z=>{
+    const ctr=ZONE_CENTROIDS[z.zone];if(!ctr)return;
+    const col=riskColor(z.risk);
+    const circle=new google.maps.Circle({
+      center:{lat:ctr[0],lng:ctr[1]},
+      radius:1800+z.risk*7200, // 1.8km–9km proportional to risk
+      fillColor:col,fillOpacity:0.22,
+      strokeColor:col,strokeOpacity:0.65,strokeWeight:1.5,
+      map:googleMap,zIndex:2,clickable:false
+    });
+    riskCentroidCircles.push(circle);
   });
 }
 
@@ -2780,6 +2797,7 @@ function toggleMapLayer(which){
     showZones=!showZones;
     document.getElementById("tog-zones").classList.toggle("on",showZones);
     choroplethPolygons.forEach(p=>p.setOptions({visible:showRisk&&showZones}));
+    riskCentroidCircles.forEach(c=>c.setMap(showRisk&&showZones?googleMap:null));
   } else if(which==="corridors"){
     showCorridors=!showCorridors;
     document.getElementById("tog-corridors").classList.toggle("on",showCorridors);
@@ -2909,20 +2927,23 @@ function updateMapLegend(){
 
 // ── Zone detail + rankings ──────────────────────────────────────────
 
+function zoneRank(z){return[...ZONE_DATA].sort((a,b)=>b.risk-a.risk).findIndex(d=>d.zone===z.zone)+1;}
+
 function updateZoneDetail(z){
   const el=document.getElementById("zone-detail");if(!el||!z)return;
   const c=riskColor(z.risk);
+  const rank=zoneRank(z);
   const topBeh=Object.entries(z.behaviors).sort((a,b)=>b[1].mean_coef-a[1].mean_coef)[0];
   const topName=(BEHAVIORS.find(b=>b.key===topBeh[0])||{name:topBeh[0]}).name;
   const nearConst=CONSTRUCTION_DATA.filter(c=>c.zone===z.zone);
   const action=z.risk>=.80?"Immediate supervisor dispatch + retraining":z.risk>=.65?"Schedule targeted monitoring within 24h":"Routine review  -  monitor trends";
   el.innerHTML=`
     <div class="zone-title">${z.zone}</div>
-    <div class="zone-chip" style="background:${c}22;color:${c}">${riskLabel(z.risk)} RISK · ${(z.risk*100).toFixed(0)}%</div>
-    ${["Composite Risk",z.risk,"Pedestrian/Cyclist",z.ped,"Speed Violation",z.speed,"Late Response",z.late].reduce((h,v,i,a)=>{
-      if(i%2!==0)return h;const label=a[i],val=a[i+1],color=i===0?c:riskColor(val);
-      return h+`<div class="zone-metric-row"><div class="zone-metric-label"><span class="zone-metric-name">${label}</span><span class="zone-metric-val" style="color:${color}">${(val*100).toFixed(0)}%</span></div><div class="zone-track"><div class="zone-fill" style="width:${val*100}%;background:${color}"></div></div></div>`;
-    },"")}
+    <div class="zone-chip" style="background:${c}22;color:${c}">${riskLabel(z.risk)} RISK · Rank ${rank} / ${ZONE_DATA.length}</div>
+    ${[["Risk Priority Index",z.risk],["Pedestrian/Cyclist",z.ped],["Speed Violation",z.speed],["Late Response",z.late]].map(([label,val])=>{
+      const color=label==="Risk Priority Index"?c:riskColor(val);
+      return `<div class="zone-metric-row"><div class="zone-metric-label"><span class="zone-metric-name">${label}</span><span class="zone-metric-val" style="color:${color}">${val.toFixed(2)}</span></div><div class="zone-track"><div class="zone-fill" style="width:${val*100}%;background:${color}"></div></div></div>`;
+    }).join("")}
     <div style="font-size:9px;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 2px">Top Driver</div>
     <div style="font-size:11px;font-weight:600">${topName} <span style="color:${c}">(β=${topBeh[1].mean_coef.toFixed(3)})</span></div>
     ${nearConst.length?`<div style="font-size:9px;color:var(--amber);margin-top:8px;font-family:var(--font-body)">🚧 ${nearConst.length} active construction project${nearConst.length>1?"s":""} nearby</div>`:""}
@@ -2934,10 +2955,10 @@ function updateZoneDetail(z){
 
 function renderZoneRankings(){
   const el=document.getElementById("zone-rankings");if(!el)return;
-  el.innerHTML=`<div style="font-size:9px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Zone Rankings</div>`+
+  el.innerHTML=`<div style="font-size:9px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Risk Priority Index</div>`+
     [...ZONE_DATA].sort((a,b)=>b.risk-a.risk).map((z,i)=>{
       const c=riskColor(z.risk);
-      return `<div class="rank-row" data-zone="${z.zone}" onclick="clickRankRow('${z.zone}')"><span class="rank-num">${i+1}</span><div style="flex:1"><div class="rank-name">${z.zone}</div><div class="rank-track"><div class="rank-fill" style="width:${(z.risk*100).toFixed(0)}%;background:${c}"></div></div></div><span class="rank-val" style="color:${c}">${(z.risk*100).toFixed(0)}%</span></div>`;
+      return `<div class="rank-row" data-zone="${z.zone}" onclick="clickRankRow('${z.zone}')"><span class="rank-num">${i+1}</span><div style="flex:1"><div class="rank-name">${z.zone}</div><div class="rank-track"><div class="rank-fill" style="width:${(z.risk*100).toFixed(0)}%;background:${c}"></div></div></div><span class="rank-val" style="color:${c}">${z.risk.toFixed(2)}</span></div>`;
     }).join("");
 }
 
