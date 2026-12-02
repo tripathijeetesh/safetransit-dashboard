@@ -587,7 +587,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
     <div class="dbi">Period: <b>Year 1 - Year 4 (Synthetic)</b></div>
     <div class="dbi">Safety Incidents: <b>500+ Historical</b></div>
     <div class="dbi">Telemetry Records: <b>500K+ Synthetic</b></div>
-    <div class="dbi">Models: <b>ARIMAX · GWR</b></div>
+    <div class="dbi">Models: <b>ARIMAX · GWR · RF · XGBoost</b></div>
     <div class="dbi hl">GWR R²: <b>0.529</b></div>
     <div class="dbi" id="wx-bar-item">Weather: <b id="wx-bar">Fetching…</b></div>
   </div>
@@ -601,7 +601,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
   <div class="status-banner">
     <div class="status-dot"></div>
     <span class="status-op">SIMULATION ENVIRONMENT ACTIVE</span>
-    <span class="status-desc">Major Metro District · Regional Transit Fleet · 2 analytical models (ARIMAX · GWR) · Research: Guo et al., TRR 2026</span>
+    <span class="status-desc">Major Metro District · Regional Transit Fleet · 4 analytical models (ARIMAX · GWR · RF · XGBoost) · Research: Guo et al., TRR 2026</span>
     <span class="status-side">Research: TRR 2026</span>
   </div>
   <div class="metrics-row">
@@ -1153,7 +1153,7 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
       <div style="position:relative;height:160px"><canvas id="chart-forecast2"></canvas></div>
     </div>
     <div class="panel">
-      <div class="panel-hdr"><div class="panel-title">ARIMAX Model Parameters</div><div class="panel-badge" style="background:rgba(43,91,168,.12);color:var(--navy-light)">SARIMAX(3,0,3)</div></div>
+      <div class="panel-hdr"><div class="panel-title">ARIMAX Model Parameters</div><div class="panel-badge" style="background:rgba(43,91,168,.12);color:var(--navy-light)">ARIMAX(3,0,3)</div></div>
       <table class="params-table"><thead><tr><th>Parameter</th><th>Coefficient</th><th>p-value</th><th>Sig</th></tr></thead><tbody id="params-tbody"></tbody></table>
       <div class="flex gap-12 mt-12">
         <div class="stat-box"><div class="stat-lbl">AIC</div><div class="stat-val">4,030.2</div></div>
@@ -1237,26 +1237,39 @@ html.light .status-banner{background:linear-gradient(135deg,#F0FDF4,#EFF6FF);bor
         <text x="30" y="226" font-size="10.5" fill="#9898C8" font-style="italic">Model layer</text>
         <!-- ARIMAX -->
         <g class="arch-node" onclick="showArchDetail('arimax')" data-id="arimax">
-          <rect x="32" y="230" width="178" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
-          <text x="121" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#3D3A9E">ARIMAX</text>
-          <text x="121" y="279" text-anchor="middle" font-size="10" fill="#5C5AB0">Temporal leading</text>
-          <text x="121" y="294" text-anchor="middle" font-size="10" fill="#5C5AB0">indicators</text>
+          <rect x="26" y="230" width="148" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
+          <text x="100" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#3D3A9E">ARIMAX</text>
+          <text x="100" y="275" text-anchor="middle" font-size="9" fill="#5C5AB0">Temporal leading</text>
+          <text x="100" y="290" text-anchor="middle" font-size="9" fill="#5C5AB0">indicators</text>
         </g>
         <!-- GWR -->
         <g class="arch-node" onclick="showArchDetail('gwr')" data-id="gwr">
-          <rect x="251" y="230" width="178" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
-          <text x="340" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#3D3A9E">GWR model</text>
-          <text x="340" y="279" text-anchor="middle" font-size="10" fill="#5C5AB0">Spatial risk</text>
-          <text x="340" y="294" text-anchor="middle" font-size="10" fill="#5C5AB0">coefficients</text>
+          <rect x="185" y="230" width="148" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
+          <text x="259" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#3D3A9E">GWR model</text>
+          <text x="259" y="275" text-anchor="middle" font-size="9" fill="#5C5AB0">Spatial risk</text>
+          <text x="259" y="290" text-anchor="middle" font-size="9" fill="#5C5AB0">coefficients</text>
         </g>
-        <!-- HIDDEN: Random Forest node (apta-cleanup) -->
-        <!-- Converging lines: two stubs (ARIMAX + GWR) → horizontal → single arrow down -->
-        <line x1="121" y1="320" x2="121" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="340" y1="320" x2="340" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="121" y1="352" x2="340" y2="352" stroke="#9898AA" stroke-width="1.5"/>
-        <line x1="230" y1="352" x2="230" y2="373" stroke="#9898AA" stroke-width="1.5"/>
-        <!-- Redirect center down arrow to Risk Scoring Engine center -->
-        <line x1="230" y1="373" x2="340" y2="373" stroke="#9898AA" stroke-width="1.5" marker-end="url(#arr-d)"/>
+        <!-- Random Forest -->
+        <g class="arch-node" onclick="showArchDetail('rf')" data-id="rf">
+          <rect x="344" y="230" width="148" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
+          <text x="418" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#3D3A9E">Random Forest</text>
+          <text x="418" y="275" text-anchor="middle" font-size="9" fill="#5C5AB0">Non-linear risk</text>
+          <text x="418" y="290" text-anchor="middle" font-size="9" fill="#5C5AB0">classifier</text>
+        </g>
+        <!-- XGBoost -->
+        <g class="arch-node" onclick="showArchDetail('xgboost')" data-id="xgboost">
+          <rect x="503" y="230" width="151" height="90" rx="10" fill="#EAE8F6" stroke="#7876C8" stroke-width="1.5"/>
+          <text x="578" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#3D3A9E">XGBoost</text>
+          <text x="578" y="275" text-anchor="middle" font-size="9" fill="#5C5AB0">Best-performing</text>
+          <text x="578" y="290" text-anchor="middle" font-size="9" fill="#5C5AB0">classifier</text>
+        </g>
+        <!-- Converging lines: 4 stubs → horizontal → single arrow down to Risk Scoring Engine -->
+        <line x1="100" y1="320" x2="100" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="259" y1="320" x2="259" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="418" y1="320" x2="418" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="578" y1="320" x2="578" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="100" y1="352" x2="578" y2="352" stroke="#9898AA" stroke-width="1.5"/>
+        <line x1="340" y1="352" x2="340" y2="376" stroke="#9898AA" stroke-width="1.5" marker-end="url(#arr-d)"/>
         <!-- RISK SCORING ENGINE -->
         <g class="arch-node" onclick="showArchDetail('scoring')" data-id="scoring">
           <rect x="182" y="376" width="316" height="64" rx="12" fill="#D5EDE6" stroke="#5A9F87" stroke-width="1.5"/>
@@ -1955,6 +1968,16 @@ const ARCH_DETAILS={
     ["OOB error","4.4% out-of-bag cross-validation error"],
     ["Training data","2,061 synthetic CBG observations  -  18 features: 7 GWR behavior coefs, 7 pct-sig, 3 spatial subscores, bg_count"],
     ["Role","Non-linear risk classification; feature importance ranking; ensemble input to Risk Scoring Engine"]
+  ]},
+  xgboost:{title:"XGBoost Classifier",color:"#C99050",icon:"⚡",specs:[
+    ["Trees","300 sequentially built trees (gradient boosting)"],
+    ["Accuracy","96.7% (5-fold CV)"],
+    ["Precision","0.887 (macro-averaged across 3 risk classes)"],
+    ["Recall","0.773 (macro-averaged)"],
+    ["F1 Score","0.808 (macro, 5-fold CV)"],
+    ["Hyperparameters","Learning rate 0.05, max depth 4"],
+    ["Top feature","Speed subscore (importance = 0.463)"],
+    ["Role","Final zone risk classification; deployed as primary decision model; outperforms RF by +1.0pp accuracy"]
   ]},
   scoring:{title:"Risk Scoring Engine",color:"#5A9F87",icon:"⚡",specs:[
     ["Output","Composite risk index 0-1 normalized per Census Block Group"],
